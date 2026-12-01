@@ -31,7 +31,9 @@ export const HERO = {
   // The brand guide's own line; "converts." is the final word, so it carries the lavender.
   lead: 'I build cool products, sell great services, and create content that',
   finalWord: 'converts.',
+  // Two rows: identity, then current affiliations. One row overflows the hero.
   sub: ['Founder of Operator Uplift', 'Ex-Velocity Esports', 'Based in Southeast Asia'],
+  roles: ['Binance KOL', 'OKX KOL', 'Solflare Guardian', 'Nansen Community Ambassador'],
   stats: [
     { value: PRIZE_FINISHES, label: 'hackathon prize finishes' },
     { value: DOOR_SALES, label: 'in door-to-door sales' },
@@ -217,6 +219,12 @@ export const MEDIA = {
   ],
   podcasts: ['Outpost Lookout: “Keep Your Word, Bet on Yourself”', 'Secret Experts Podcast: “The Future of AI Agents”'],
   speaking: ['Google', 'The Residency', 'Road to Colosseum', 'DAVAS', 'Web3 Builders Summit', 'Unchained Summit', 'Network School'],
+  // Appearances and partnerships. Kept out of the hosted-event grid, which is RSVP stats only.
+  highlights: [
+    'Binance Blockchain Week Bangkok, November 2026',
+    'Cookies Global, two Breakpoints',
+    'Team1 Builders Demo Day pitch',
+  ],
   films: 'Launch video and product demo for Helm Trading.',
 };
 

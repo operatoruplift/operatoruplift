@@ -22,7 +22,7 @@ export const hero = {
   kind: 'poster',
   width: W,
   link: LINKS.site,
-  alt: `Matt Sim. ${HERO.hello} ${HERO.lead} ${HERO.finalWord} ${HERO.sub.join(', ')}. `
+  alt: `Matt Sim. ${HERO.hello} ${HERO.lead} ${HERO.finalWord} ${[...HERO.sub, ...HERO.roles].join(', ')}. `
     + HERO.stats.map((s) => `${s.value} ${s.label}`).join(', ') + '.',
   css: () => `${SKY_CSS}
 #card{width:${W}px;height:660px}
@@ -36,8 +36,11 @@ export const hero = {
 h1{font:700 47px/1.07 Saira;letter-spacing:-.02em;text-shadow:0 2px 26px rgba(30,40,130,.28)}
 .final{display:inline-block;padding:0 .16em .02em;border-radius:.16em;background:${BRAND.lavender};color:${BRAND.obsidian};
   text-shadow:none;transform:rotate(-2deg)}
-.sub{margin-top:20px;font:500 17px/1.3 'Space Grotesk';display:flex;justify-content:center;gap:10px;text-shadow:0 1px 14px rgba(40,50,150,.55)}
-.sub span+span::before{content:'·';margin-right:10px;opacity:.75}
+.sub{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:5px;
+  font:500 16.5px/1.25 'Space Grotesk';text-shadow:0 1px 12px rgba(40,50,150,.72),0 0 2px rgba(30,24,80,.45)}
+.sub .row{display:flex;justify-content:center;flex-wrap:nowrap;gap:10px;max-width:100%}
+.sub .row span{white-space:nowrap}
+.sub .row span+span::before{content:'·';margin-right:10px;opacity:.75}
 .stat{position:absolute;bottom:34px;padding:16px 20px 15px}
 .stat.left{left:34px}.stat.right{right:34px;text-align:right}
 .stat b{display:block;font:800 46px/1 Saira;letter-spacing:-.02em;color:${BRAND.ink}}
@@ -55,7 +58,10 @@ h1{font:700 47px/1.07 Saira;letter-spacing:-.02em;text-shadow:0 2px 26px rgba(30
   <div class="copy">
     <p class="hey">${esc(HERO.hello)}</p>
     <h1>${esc(HERO.lead)} <span class="final">${esc(HERO.finalWord)}</span></h1>
-    <p class="sub">${HERO.sub.map((s) => `<span>${esc(s)}</span>`).join('')}</p>
+    <p class="sub">
+      <span class="row">${HERO.sub.map((s) => `<span>${esc(s)}</span>`).join('')}</span>
+      <span class="row">${HERO.roles.map((s) => `<span>${esc(s)}</span>`).join('')}</span>
+    </p>
   </div>
   ${HERO.stats.map((s, i) => `<div class="stat glass ${i ? 'right' : 'left'}"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('\n  ')}
 </div>`,
