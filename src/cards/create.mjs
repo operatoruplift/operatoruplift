@@ -50,7 +50,8 @@ export const media = {
   link: LINKS.press,
   alt: `${MEDIA.title} ` + MEDIA.stats.map((s) => `${s.value} ${s.label}.`).join(' ') + ' Interviews: '
     + MEDIA.interviews.map((i) => `${i.outlet}, ${i.title}`).join('; ') + `. ${MEDIA.podcasts.join('. ')}. `
-    + `Speaking and pitches: ${MEDIA.speaking.join(', ')}. Client films: ${MEDIA.films}`,
+    + `Speaking and pitches: ${MEDIA.speaking.join(', ')}. `
+    + `Highlights: ${MEDIA.highlights.join('; ')}. Client films: ${MEDIA.films}`,
   css: () => `
 #card{width:${W}px;padding:46px 48px 38px}
 h2{font-size:50px}
@@ -78,6 +79,7 @@ h2{font-size:50px}
   </div>
   <dl class="foot">
     <dt>Speaking</dt><dd class="pills">${MEDIA.speaking.map((s) => `<span>${esc(s)}</span>`).join('')}</dd>
+    <dt>Highlights</dt><dd class="pills">${MEDIA.highlights.map((s) => `<span>${esc(s)}</span>`).join('')}</dd>
     <dt>Podcasts</dt><dd>${MEDIA.podcasts.map(esc).join('<br>')}</dd>
     <dt>Client films</dt><dd>${esc(MEDIA.films)}</dd>
   </dl>
