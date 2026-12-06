@@ -219,7 +219,7 @@ export const MEDIA = {
     { thumb: 'site/interview-bephrem.webp', outlet: 'Benyam Ephrem', title: 'From hacker houses to building my own path' },
   ],
   podcasts: ['Outpost Lookout: “Keep Your Word, Bet on Yourself”', 'Secret Experts Podcast: “The Future of AI Agents”'],
-  speaking: ['Google', 'The Residency', 'Road to Colosseum', 'DAVAS', 'Web3 Builders Summit', 'Unchained Summit', 'Network School', 'MuShanghai'],
+  speaking: ['AI Tinkerers (main stage)', 'Google', 'The Residency', 'Road to Colosseum', 'DAVAS', 'Web3 Builders Summit', 'Unchained Summit', 'Network School', 'MuShanghai'],
   // Appearances and partnerships. Kept out of the hosted-event grid, which is RSVP stats only.
   highlights: [
     'Binance Blockchain Week Bangkok, November 2026',
