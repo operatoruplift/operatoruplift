@@ -55,7 +55,7 @@ export const media = {
   css: () => `
 #card{width:${W}px;padding:46px 48px 38px}
 h2{font-size:50px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
 .stats div{padding:18px 20px;border-radius:14px;background:rgba(244,244,246,.04);box-shadow:inset 0 0 0 1px ${LINE}}
 .stats b{display:block;font:800 46px/1 Saira;letter-spacing:-.02em;color:${BRAND.lavender}}
 .stats span{display:block;margin-top:8px;font:500 15.5px/1.35 'Space Grotesk';color:${BRAND.mutedDark}}
