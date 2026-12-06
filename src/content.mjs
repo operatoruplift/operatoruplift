@@ -23,7 +23,7 @@ export const LINKS = {
 };
 
 // Facts that appear on more than one card.
-const PRIZE_FINISHES = '19';
+const PRIZE_FINISHES = '20';
 const DOOR_SALES = '$1M+';
 
 export const HERO = {
