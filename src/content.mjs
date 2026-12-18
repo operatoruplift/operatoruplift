@@ -83,9 +83,9 @@ export const BUILDS = [
     url: 'https://coldthecompany.vercel.app', repo: 'operatoruplift/cold',
   },
   {
-    slug: 'dragon-connector', name: 'Dragon Connector', tag: 'Event · Da Nang',
-    desc: 'The free two-day Solana mobile hackathon I’m running in Da Nang on 12 and 13 December 2026.',
-    url: 'https://dragonconnector.com', repo: null,
+    slug: 'dragon-connector', name: 'Dragon Connector', tag: 'Hackathon app · open source',
+    desc: 'Participant app for a Solana mobile hackathon planned for Da Nang: quests, QR check-in, teams.',
+    url: 'https://dragonconnectorapp.vercel.app', repo: 'operatoruplift/dragonconnector',
   },
   {
     slug: 'allowance', name: 'Allowance', tag: 'AI agents · x402 · Solana',
