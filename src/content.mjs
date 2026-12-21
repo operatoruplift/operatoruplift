@@ -130,11 +130,15 @@ export const BUILDS = [
 ];
 
 export const MORE_BUILDS = [
+  { name: 'Uplift Pulse', line: 'Operator Uplift as an Android app for Solana Seeker' },
+  { name: 'Proof Market', line: 'Bittensor subnets review proof photos, hackathon entry' },
+  { name: 'Uplift Commitments', line: 'commitment deposits on gno.land, Gnome Tavern entry' },
+  { name: 'Commitment Escrow', line: 'Solidity escrow on Avalanche Fuji and BNB testnet' },
   { name: 'Margin Protector AI', line: 'Shopify profit-leak audit dashboard' },
   { name: 'Superteam Malaysia', line: 'community site, 2nd place' },
   { name: 'Sphere', line: 'referral workspace for real estate agents' },
   { name: 'Breakpoint APAC', line: 'chapter-themed Breakpoint card studio' },
-  { name: 'Send Matt to Breakpoint', line: 'my Breakpoint London sponsor page' },
+  { name: 'Send Matt to Breakpoint', line: 'my Consensus Hong Kong sponsor page and portfolio' },
 ];
 
 export const WINS = {
