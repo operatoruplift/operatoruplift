@@ -162,7 +162,7 @@ export const WINS = {
     title: 'Trading competitions',
     rows: [
       { place: '1st', event: 'Minara trading competition', org: 'Dec 2026', pool: '$1,000 to $25,104' },
-      { place: '3rd', event: 'Aster Open Qualifier', org: 'Binance Blockchain Week', pool: '$200,000 pool' },
+      { place: '3rd', event: 'Aster Open Qualifier', org: 'Binance Blockchain Week', pool: 'Qualifier #2' },
     ],
   },
   note: `Pools are event totals, not my payouts. All ${PRIZE_FINISHES} finishes are listed on rvaclassic.xyz.`,
