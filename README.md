@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://operatoruplift.com/"><img src="https://raw.githubusercontent.com/operatoruplift/operatoruplift/main/img/03-uplift.png?v=4f42163cbf" alt="Now building: Operator Uplift. A stake in keeping your word. Pick one commitment and prove it every day with a photo. Practice for free, or stake money on it: keep your word and your stake comes back. Built on Solana, Live in the Seeker dApp Store, Daily photo proof, AI proof review. operatoruplift.com" width="100%"></a>
+  <a href="https://operatoruplift.com/"><img src="https://raw.githubusercontent.com/operatoruplift/operatoruplift/main/img/03-uplift.png?v=438cffca06" alt="Now building: Operator Uplift. A stake in keeping your word. Pick one commitment and prove it every day with a photo. Practice for free, or stake money on it: keep your word and your stake comes back. Built on Solana, Live in the Seeker dApp Store, Daily photo proof, AI proof review. operatoruplift.com" width="100%"></a>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
 
 <p align="center">
   <a href="https://github.com/operatoruplift/allowance"><img src="https://raw.githubusercontent.com/operatoruplift/operatoruplift/main/img/08-tile-allowance.png?v=6b39746688" alt="Allowance. AI agents · x402 · Solana. Give your agent a budget. Human-approved spending for AI agents, with a receipt for every call." width="49%"></a>
-  <a href="https://github.com/operatoruplift/buffer"><img src="https://raw.githubusercontent.com/operatoruplift/operatoruplift/main/img/09-tile-buffer.png?v=ff611d1898" alt="Buffer. Solana risk tooling. Every position, every price move. Read-only scenarios for Solana perpetual positions." width="49%"></a>
+  <a href="https://github.com/operatoruplift/buffer"><img src="https://raw.githubusercontent.com/operatoruplift/operatoruplift/main/img/09-tile-buffer.png?v=5c96d32778" alt="Buffer. Solana risk tooling. Every position, every price move. Read-only scenarios for Solana perpetual positions." width="49%"></a>
 </p>
 
 <p align="center">
@@ -74,7 +74,7 @@
 </p>
 
 <p align="center">
-  <a href="https://rvaclassic.xyz/#press"><img src="https://raw.githubusercontent.com/operatoruplift/operatoruplift/main/img/22-media.png?v=f4c02fab7f" alt="On camera, and behind it. 66K+ views, newest TikTok (Dec 2026). 34K+ views, founder interview highlights. 29K+ views, Hong Kong Consensus recap. 7K LinkedIn followers. Interviews: Web3 TV, Founder of Operator Uplift at Breakpoint 2025; Ivy Tier, Starting Virginia Velocity at 14; Web3 Educator, Showcase with Yinusa: Operator Uplift; Benyam Ephrem, From hacker houses to building my own path. Outpost Lookout: “Keep Your Word, Bet on Yourself”. Secret Experts Podcast: “The Future of AI Agents”. Speaking and pitches: AI Tinkerers (main stage), Google, The Residency, Road to Colosseum, DAVAS, Web3 Builders Summit, Unchained Summit, Network School, MuShanghai. Highlights: Binance Blockchain Week Bangkok, November 2026; Cookies Global, two Breakpoints; Team1 Builders Demo Day pitch. Client films: Launch video and product demo for Helm Trading." width="100%"></a>
+  <a href="https://rvaclassic.xyz/#press"><img src="https://raw.githubusercontent.com/operatoruplift/operatoruplift/main/img/22-media.png?v=c068a19764" alt="On camera, and behind it. 66K+ views, top TikTok (Dec 2026). 34K+ views, founder interview highlights. 29K+ views, Hong Kong Consensus recap. 7K LinkedIn followers. Interviews: Web3 TV, Founder of Operator Uplift at Breakpoint 2025; Ivy Tier, Starting Virginia Velocity at 14; Web3 Educator, Showcase with Yinusa: Operator Uplift; Benyam Ephrem, From hacker houses to building my own path. Outpost Lookout: “Keep Your Word, Bet on Yourself”. Secret Experts Podcast: “The Future of AI Agents”. Speaking and pitches: AI Tinkerers (main stage), Google, The Residency, Road to Colosseum, DAVAS, Web3 Builders Summit, Unchained Summit, Network School, MuShanghai. Highlights: Binance Blockchain Week Bangkok, November 2026; Cookies Global, two Breakpoints; Team1 Builders Demo Day pitch. Client films: Launch video and product demo for Helm Trading." width="100%"></a>
 </p>
 
 <p align="center">

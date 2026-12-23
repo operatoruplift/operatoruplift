@@ -219,7 +219,7 @@ export const EVENTS = {
 export const MEDIA = {
   title: 'On camera, and behind it.',
   stats: [
-    { value: '66K+', label: 'views, newest TikTok (Dec 2026)' },
+    { value: '66K+', label: 'views, top TikTok (Dec 2026)' },
     { value: '34K+', label: 'views, founder interview highlights' },
     { value: '29K+', label: 'views, Hong Kong Consensus recap' },
     { value: '7K', label: 'LinkedIn followers' },
