@@ -11,13 +11,16 @@ const placeClass = (place) => {
   return 'top';
 };
 
+const winRow = (r) => `<li><span class="place ${placeClass(r.place)}">${esc(r.place)}</span><span class="event">${esc(r.event)}<span>${esc(r.org)}</span></span><span class="pool">${esc(r.pool)}</span></li>`;
+const winAlt = (r) => `${r.place}: ${r.event} (${r.org}, ${r.pool}).`;
+
 export const wins = {
   id: 'wins',
   kind: 'poster',
   width: W,
   link: LINKS.builder,
   alt: `${WINS.count} ${WINS.title}. ${WINS.line} `
-    + WINS.rows.map((r) => `${r.place}: ${r.event} (${r.org}, ${r.pool}).`).join(' ') + ` ${WINS.note}`,
+    + WINS.rows.map(winAlt).join(' ') + ` ${WINS.trading.title}. ` + WINS.trading.rows.map(winAlt).join(' ') + ` ${WINS.note}`,
   css: () => `
 #card{width:${W}px;padding:46px 48px 34px}
 .head{position:relative;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding-right:170px}
@@ -27,6 +30,8 @@ export const wins = {
 .proof{position:absolute;right:0;top:-12px;width:150px;border-radius:10px;transform:rotate(4deg);
   box-shadow:0 0 0 5px ${BRAND.graphite},0 26px 50px -20px rgba(0,0,0,.9)}
 ol{list-style:none;margin-top:36px;border-top:1px solid ${LINE}}
+.trading{margin-top:34px;color:${BRAND.lavender};font-size:15px}
+.trading+ol{margin-top:14px}
 li{display:grid;grid-template-columns:88px 1fr auto;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid ${LINE}}
 .place{justify-self:start;padding:7px 12px;border-radius:999px;font:700 14px/1 'Space Grotesk';letter-spacing:.03em;white-space:nowrap}
 .place.first{background:${BRAND.lavender};color:${BRAND.obsidian}}
@@ -48,7 +53,11 @@ li{display:grid;grid-template-columns:88px 1fr auto;align-items:center;gap:18px;
     <img class="proof" src="${asset('site/dflow-winner-graphic.webp')}" alt="">
   </div>
   <ol>
-    ${WINS.rows.map((r) => `<li><span class="place ${placeClass(r.place)}">${esc(r.place)}</span><span class="event">${esc(r.event)}<span>${esc(r.org)}</span></span><span class="pool">${esc(r.pool)}</span></li>`).join('\n    ')}
+    ${WINS.rows.map(winRow).join('\n    ')}
+  </ol>
+  <p class="label trading">${esc(WINS.trading.title)}</p>
+  <ol>
+    ${WINS.trading.rows.map(winRow).join('\n    ')}
   </ol>
   <p class="note">${esc(WINS.note)}</p>
 </div>`,

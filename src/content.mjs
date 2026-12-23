@@ -157,6 +157,14 @@ export const WINS = {
     { place: 'Prize ×3', event: 'Breakpoint London hackathons', org: 'Solana Foundation', pool: '$3,300 pool each' },
     { place: 'Mention', event: 'CertiK × Colosseum Security Side Track', org: 'CertiK', pool: 'AI Auditor credits' },
   ],
+  // Listed apart from the hackathons: these do not count toward PRIZE_FINISHES.
+  trading: {
+    title: 'Trading competitions',
+    rows: [
+      { place: '1st', event: 'Minara trading competition', org: 'Dec 2026', pool: '$1,000 to $25,104' },
+      { place: '3rd', event: 'Aster Open Qualifier', org: 'Binance Blockchain Week', pool: '$200,000 pool' },
+    ],
+  },
   note: `Pools are event totals, not my payouts. All ${PRIZE_FINISHES} finishes are listed on rvaclassic.xyz.`,
 };
 
