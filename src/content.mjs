@@ -1,4 +1,5 @@
-// Every claim on the profile lives here, sourced from rvaclassic.xyz (November 2026).
+// Every claim on the profile lives here, sourced from rvaclassic.xyz (25 December 2026).
+// *Stars* set a word in the italic.
 // Brand rule: keep prize pools, accounts and personal earnings separate, and link finished work.
 
 // Published image location; the profile repo must be public with these files on main.
@@ -15,6 +16,10 @@ export const LINKS = {
   press: 'https://rvaclassic.xyz/#press',
   articles: 'https://rvaclassic.xyz/#articles',
   services: 'https://rvaclassic.xyz/#services',
+  partners: 'https://rvaclassic.xyz/#partnerships',
+  pond: 'https://rvaclassic.xyz/#pond',
+  candles: 'https://www.buycandles.xyz/',
+  consensus: 'https://consensus.rvaclassic.xyz/',
   uplift: 'https://operatoruplift.com/',
   call: 'https://cal.com/rvaclassic/15min',
   email: `mailto:${EMAIL}`,
@@ -28,24 +33,43 @@ const DOOR_SALES = '$1M+';
 
 export const HERO = {
   hello: 'Hey, I am Matt.',
-  // The brand guide's own line; "converts." is the final word, so it carries the lavender.
-  lead: 'I build cool products, sell great services, and create content that',
-  finalWord: 'converts.',
-  // Two rows: identity, then current affiliations. One row overflows the hero.
-  sub: ['Founder of Operator Uplift', 'Ex-Velocity Esports', 'Based in Southeast Asia'],
-  roles: ['Binance KOL', 'OKX KOL', 'Solflare Guardian', 'Nansen Community Ambassador'],
-  stats: [
-    { value: PRIZE_FINISHES, label: 'hackathon prize finishes' },
-    { value: DOOR_SALES, label: 'in door-to-door sales' },
+  // The portfolio's opening line, one entry per line.
+  lines: ['Cool products,', 'great services,', 'content that *converts.*'],
+  roles: ['Binance KOL', 'OKX KOL', 'Toshi.bet partner', 'Solflare Guardian', 'KAST KOL', 'Nansen Community Ambassador',
+    'Founder of Operator Uplift', 'Ex-Velocity Esports', `${PRIZE_FINISHES} hackathon prize finishes`,
+    'Based in Southeast Asia'],
+};
+
+export const INTRO = {
+  lead: 'I *build* products on Solana, I *compete* at hackathons, and I *create* the films and events that launch them.',
+  next: 'Everything below links to something you can open.',
+};
+
+export const PARTNERS = {
+  title: 'Partnerships & platforms',
+  also: 'Also a Superteam Vietnam contributor and a Superteam Talent scout.',
+  list: [
+    { logo: 'binance-logo.png', name: 'Binance', role: 'KOL' },
+    { logo: 'okx-logo.svg', name: 'OKX', role: 'KOL' },
+    { logo: 'toshibet-mark.webp', name: 'Toshi.bet', role: 'Toshi.bet partner' },
+    { logo: 'solflare-logo.svg', name: 'Solflare', role: 'KOL and Guardian' },
+    { logo: 'kast-logo.svg', name: 'KAST', role: 'KOL' },
+    { logo: 'nansen-logo.png', name: 'Nansen', role: 'KOL and Ambassador' },
+    { logo: 'redotpay-logo.svg', name: 'RedotPay', role: 'KOL' },
+    { logo: 'candles-logo.webp', name: 'Candles', role: 'Former Lead Engineer' },
+    { logo: 'epic-logo.png', name: 'Epic Games', role: 'Creator partnership' },
+    { logo: 'mlg-logo.svg', name: 'Major League Gaming', role: 'Velocity / MLG.tv' },
+    { logo: 'quest-logo.png', name: 'Quest Nutrition', role: 'Velocity partnership' },
+    { logo: 'solana-logo.svg', name: 'Solana', role: 'Built on Solana' },
   ],
 };
 
-// {word} marks a highlighted keyword.
-export const INTRO = {
-  lead: 'I {build} products on Solana, I {compete} at hackathons, and I {create} the films and events that launch them.',
-  next: 'Everything below links to',
-  nextAccent: 'something you can open.',
-};
+export const NUMBERS = [
+  { art: 'face-wins.webp', label: 'Hackathon prize finishes', value: PRIZE_FINISHES },
+  { art: 'face-accounts.webp', label: 'Operator Uplift accounts', value: '7,150+', dark: true },
+  { art: 'face-dinner.webp', label: 'RSVPs for one dinner', value: '600' },
+  { art: 'face-nightshot.webp', label: 'Views on one TikTok', value: '66K+' },
+];
 
 export const SECTIONS = {
   build: { word: 'Build', line: 'What I’m building now, and what I shipped on the way.', link: LINKS.builder },
@@ -55,12 +79,21 @@ export const SECTIONS = {
 
 export const UPLIFT = {
   kicker: 'Now building',
-  name: 'Operator Uplift',
-  tagline: ['A stake in keeping', 'your word.'],
+  name: 'Operator Uplift.',
+  tagline: 'A stake in keeping your word.',
   body: 'Pick one commitment and prove it every day with a photo. Practice for free, or stake money on it: keep your word and your stake comes back.',
   badges: ['Built on Solana', 'Live in the Seeker dApp Store', 'Daily photo proof', 'AI proof review'],
   cta: 'operatoruplift.com',
   screens: ['01-commit.jpg', '03-today.jpg', '04-journey.jpg'],
+};
+
+export const CANDLES = {
+  kicker: 'Lead Engineer, Nov to Dec 2026',
+  name: 'Candles.',
+  tagline: 'Trade everything.',
+  body: 'One app for stocks, perps, predictions, trading cards and more, on iOS and Android. 400k+ traders have joined.',
+  cta: 'buycandles.xyz',
+  note: '18+. Crypto trading involves risk.',
 };
 
 export const RECEIPTS = [
@@ -71,7 +104,7 @@ export const RECEIPTS = [
 ];
 
 export const BUILDS_INTRO = {
-  title: 'More things I’ve shipped.',
+  title: 'More products *I’ve built.*',
   line: 'Solana tools, client sites and hackathon builds. Each card opens the project.',
 };
 
@@ -138,12 +171,13 @@ export const MORE_BUILDS = [
   { name: 'Superteam Malaysia', line: 'community site, 2nd place' },
   { name: 'Sphere', line: 'referral workspace for real estate agents' },
   { name: 'Breakpoint APAC', line: 'chapter-themed Breakpoint card studio' },
+  { name: 'LOFI 247', line: '24/7 lofi radio station that streams live to X' },
   { name: 'Send Matt to Breakpoint', line: 'my Consensus Hong Kong sponsor page and portfolio' },
 ];
 
 export const WINS = {
   count: PRIZE_FINISHES,
-  title: 'hackathon prize finishes',
+  title: 'hackathon *prize finishes.*',
   line: 'Three first places, wins at DFlow and NEAR Intents, and a Solana Foundation grant along the way.',
   rows: [
     { place: '1st', event: 'Superteam UK × HelpBnk', org: 'HelpBnk', pool: '$10,000 pool' },
@@ -161,7 +195,7 @@ export const WINS = {
   trading: {
     title: 'Trading competitions',
     rows: [
-      { place: '1st', event: 'Minara trading competition', org: 'Dec 2026', pool: '$1,000 to $25,104' },
+      { place: '1st', event: 'Minara trading competition', org: 'Dec 2026', pool: '$1,000 to $49,758, virtual dollars' },
       { place: '3rd', event: 'Aster Open Qualifier', org: 'Binance Blockchain Week', pool: 'Qualifier #2' },
     ],
   },
@@ -169,7 +203,8 @@ export const WINS = {
 };
 
 export const BEFORE = {
-  title: 'Before Solana',
+  title: 'Before *Solana.*',
+  note: 'Also four military-school programs, JROTC squad leader, and varsity wrestler at Fishburne: 2nd at regionals, with placements at district and state championships.',
   line: 'Esports at 14, a sales floor, three apparel brands, and years of community work.',
   rows: [
     {
@@ -184,7 +219,7 @@ export const BEFORE = {
     },
     {
       value: '1st', title: 'Competed to win',
-      body: 'Won the Apex Legends Microsoft Store LAN and Halo Infinite CMG 4v4 #CHAMPS. Top 5 global seasonal rankings in Fortnite and Halo 5.',
+      body: 'Won the Apex Legends Microsoft Store LAN and Halo Infinite CMG 4v4 #CHAMPS. Top 5 global seasonal rankings in Fortnite and Halo 5. 13 years in esports content and competing.',
       photo: 'site/halo-tournament.webp', caption: 'On the esports tournament floor.',
     },
     {
@@ -200,14 +235,36 @@ export const BEFORE = {
   ],
 };
 
+// Residencies and hacker houses, under the koi.
+export const POND = {
+  title: 'Kept showing *up.*',
+  tip: 'Feed them on rvaclassic.xyz',
+  facts: [
+    'After an initial rejection from The Residency, I joined Actioners and was later selected for The Residency.',
+    'Accepted into EMpower Founders Residency in Da Nang after an initial rejection.',
+    'Worked from Founders Inc for about 2.5 months after my program application was declined.',
+    'Accepted into the London Solana Hacker House.',
+    'Accepted into CastleDAO / Superteam Ireland and selected for a Solana gaming hacker house in Ho Chi Minh City.',
+  ],
+};
+
 export const EVENTS = {
-  title: 'I bring founders together.',
+  title: 'I bring founders *together.*',
   line: 'From finding the venue to getting people in the room, then the film that carries the event further.',
-  stats: [
-    { value: '600', unit: 'RSVPs', title: 'Private GTM dinner', org: 'Photon', role: '120 guests. Co-hosted with one week to plan.' },
-    { value: '500', unit: 'RSVPs', title: 'Hacker house launch', org: 'The Residency', role: '100 to 200 people over the night. Hosted and ran it.' },
-    { value: '400', unit: 'RSVPs', title: 'Pitch competition', org: 'icm.run', role: '75 attendees. Set up in four days.' },
-    { value: '24', unit: 'teams', title: 'Popup hackathon', org: 'Lovable', role: 'Set up in under 24 hours. Ran it end to end.' },
+  total: { value: '900+', label: 'events attended in one year' },
+  columns: ['Event', 'Scale', 'My role'],
+  rows: [
+    { title: 'Private GTM dinner', org: 'Photon', value: '600', unit: 'RSVPs', people: '120 accepted guests', role: 'Co-hosted with one week to plan, with food and venue sponsored.' },
+    { title: 'Hacker house launch', org: 'The Residency', value: '500', unit: 'RSVPs', people: '100 to 200 people over the night', role: 'Hosted and ran it.' },
+    { title: 'Networking & pitch competition', org: 'icm.run', value: '400', unit: 'RSVPs', people: '75 attendees', role: 'Set up in four days. Managed the logistics and created the content.' },
+    { title: 'Solana Story Circle', org: 'Operator Uplift', value: '80', unit: 'RSVPs', people: '40 attendees', role: 'Hosted through Operator Uplift.' },
+    { title: 'Holiday Soirée', org: 'NOIR', value: '75+', unit: 'RSVPs', people: 'About 20 attendees', role: 'Co-hosted.' },
+    { title: 'Popup hackathon', org: 'Lovable', value: '24', unit: 'teams', people: '$500 prize pool', role: 'Set up in under 24 hours. Ran it end to end.' },
+  ],
+  stages: [
+    { src: 'films/grok-meetup-danang.webp', caption: 'SpaceX & GrokBot meetup, main stage, 12 Dec 2026' },
+    { src: 'films/aster-bbw.webp', caption: '3rd in Aster’s Qualifier #2, on the main stage at Binance Blockchain Week, Nov 2026' },
+    { src: 'films/ai-tinkerers-danang.webp', caption: 'AI Tinkerers Da Nang, main stage, 5 Dec 2026' },
   ],
   photos: [
     { src: 'site/photon-private-dinner.webp', caption: 'Photon private dinner' },
@@ -217,33 +274,44 @@ export const EVENTS = {
 };
 
 export const MEDIA = {
-  title: 'On camera, and behind it.',
-  stats: [
-    { value: '66K+', label: 'views, top TikTok (Dec 2026)' },
-    { value: '34K+', label: 'views, founder interview highlights' },
-    { value: '29K+', label: 'views, Hong Kong Consensus recap' },
+  title: 'On camera, *and behind it.*',
+  // Read on 25 December 2026; LinkedIn in October.
+  reach: [
+    { value: '9,798', label: 'X followers' },
+    { value: '2,154', label: 'TikTok followers' },
     { value: '7K', label: 'LinkedIn followers' },
+    { value: '38.7K', label: 'views on my pinned X post' },
   ],
+  clips: [
+    { still: 'films/interview-highlights.webp', title: 'Interview highlights', views: '34.9K views' },
+    { still: 'films/consensus-hk-recap.webp', title: 'Hong Kong Consensus recap', views: '29.3K views', wide: true },
+    { still: 'films/tiktok-nightshot.webp', title: 'Nightshot', views: '66K+ views' },
+    { still: 'films/tiktok-night-out.webp', title: 'Night out', views: '62K+ views' },
+    { still: 'films/tiktok-only-possible.webp', title: 'Only possible on Solana', views: '46K+ views' },
+  ],
+  clipsNote: 'All five on TikTok.',
+  interviewsTitle: 'Interviews',
   interviews: [
+    { thumb: 'site/interview-yatf.webp', outlet: 'YATF! podcast, episode 1', title: 'Homeless to Silicon Valley in 1 year' },
+    { thumb: 'site/interview-superteam-spotlight.webp', outlet: 'Superteam Spotlight', title: 'On the Spotlight set at Breakpoint London' },
+    { thumb: 'site/interview-bephrem.webp', outlet: 'Benyam Ephrem', title: 'From hacker houses to building my own path' },
     { thumb: 'site/interview-1.webp', outlet: 'Web3 TV', title: 'Founder of Operator Uplift at Breakpoint 2025' },
     { thumb: 'site/interview-2.webp', outlet: 'Ivy Tier', title: 'Starting Virginia Velocity at 14' },
     { thumb: 'site/interview-3.webp', outlet: 'Web3 Educator', title: 'Showcase with Yinusa: Operator Uplift' },
-    { thumb: 'site/interview-bephrem.webp', outlet: 'Benyam Ephrem', title: 'From hacker houses to building my own path' },
   ],
-  podcasts: ['Outpost Lookout: “Keep Your Word, Bet on Yourself”', 'Secret Experts Podcast: “The Future of AI Agents”'],
-  speaking: ['AI Tinkerers (main stage)', 'Google', 'The Residency', 'Road to Colosseum', 'DAVAS', 'Web3 Builders Summit', 'Unchained Summit', 'Network School', 'MuShanghai'],
-  // Appearances and partnerships. Kept out of the hosted-event grid, which is RSVP stats only.
-  highlights: [
-    'Binance Blockchain Week Bangkok, November 2026',
-    'Cookies Global, two Breakpoints',
-    'Team1 Builders Demo Day pitch',
+  lists: [
+    { title: 'Speaking', items: ['SpaceX & GrokBot meetup (main stage)', 'AI Tinkerers (main stage)', 'Team1 Builders Demo Day', 'Google', 'The Residency', 'Road to Colosseum', 'DAVAS', 'Web3 Builders Summit', 'Unchained Summit', 'Network School', 'MuShanghai'] },
+    { title: 'Podcasts', items: ['Outpost Lookout: “Keep Your Word, Bet on Yourself”', 'Secret Experts Podcast: “The Future of AI Agents”'] },
+    { title: 'Client films', items: ['Launch video and product demo for Helm Trading', 'swap.io', 'Solana Spaces at Breakpoint'] },
+    { title: 'Event films', items: ['Binance Blockchain Week Bangkok recap', 'OKX Vietnam unboxing', 'Photon private dinner', 'Founders mixer'] },
+    { title: 'Portfolios', items: ['Photography and apparel shoots', 'Graphic design', 'Gaming montages'] },
+    { title: 'Highlights', items: ['Binance Blockchain Week Bangkok, November 2026', 'WISE HCMC+ 2026, sponsored booth', 'Cookies Global, two Breakpoints'] },
   ],
-  films: 'Launch video and product demo for Helm Trading.',
 };
 
 // The portfolio marks these as branded content, and the brand guide says paid placements are identified.
 export const PRESS = {
-  title: 'Featured in',
+  title: 'Featured *in*',
   tag: 'Branded content',
   articles: [
     { logo: 'site/press-ceo-weekly-logo.png', outlet: 'CEO Weekly', title: 'Matt Sim on What Elite Esports Taught Him About Performance' },
@@ -252,19 +320,18 @@ export const PRESS = {
   ],
 };
 
-export const QUOTE = {
-  text: 'Matt is a rare global entrepreneur who can operate successfully across multiple regions.',
-  name: 'Royston G. King',
-  role: 'Founder, MasterScaling',
-  source: 'LinkedIn recommendation',
-};
+export const QUOTES = [
+  { text: 'Matt is a rare global entrepreneur who can operate successfully across multiple regions.', name: 'Royston G. King', role: 'Founder, MasterScaling' },
+  { text: 'That kind of entrepreneurial spirit is rare…', name: 'Snow Wong', role: 'LinkedIn recommendation' },
+];
 
 export const CTA = {
-  title: 'Let’s build something.',
+  title: 'Let’s build *something.*',
   line: 'From the product to the story that launches it.',
   offers: [
     { name: 'Custom product, GTM and launch video partner', price: '$2,500+', note: 'Scope, milestones and delivery agreed before kickoff.' },
     { name: 'Starter Launch Drop: website + launch video', price: '$100', note: 'One time, then $50/month for hosting and maintenance.' },
+    { name: 'Brand sponsorship: Consensus Hong Kong', price: '$300+', note: 'Filmed on the ground, 1 to 3 Feb 2027. Spotlight $300, Feature $600.' },
   ],
   button: 'Book a 15-min call',
 };
@@ -283,5 +350,6 @@ export const SOCIALS = [
   { id: 'instagram', label: '@rvaclassic', url: 'https://www.instagram.com/rvaclassic/', alt: 'Instagram: @rvaclassic' },
   { id: 'telegram', label: '@operatoruplift', url: 'https://t.me/operatoruplift', alt: 'Telegram: @operatoruplift' },
   { id: 'site', label: 'rvaclassic.xyz', url: 'https://rvaclassic.xyz/', alt: 'Portfolio: rvaclassic.xyz' },
+  { id: 'consensus', label: 'consensus.rvaclassic.xyz', url: LINKS.consensus, alt: 'Consensus Hong Kong sponsorship: consensus.rvaclassic.xyz' },
   { id: 'uplift', label: 'operatoruplift.com', url: 'https://operatoruplift.com/', alt: 'Operator Uplift: operatoruplift.com' },
 ];
