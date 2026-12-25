@@ -1,108 +1,128 @@
-// The opening and closing posters share the rvaclassic.xyz sky, so the profile starts and ends
-// in the same place as the portfolio.
-import { CTA, EMAIL, HERO, LINKS } from '../content.mjs';
-import { ARROW, BRAND, asset, esc } from '../theme.mjs';
+// The opening of rvaclassic.xyz: the taped head, with cards of work passing behind it.
+// It ships as a still and as an SVG in which the cards slide in and come to rest. The slide ends
+// after a few seconds because GitHub gives no pause button for this kind of picture.
+import { HERO, LINKS } from '../content.mjs';
+import { C, OUT, STAR, asset, esc, plain, rich } from '../theme.mjs';
 
-const W = 880;
-// "cal.com/rvaclassic" from the booking link, without the event slug.
-const CALL_HOST = (({ host, pathname }) => host + pathname.replace(/\/[^/]*$/, ''))(new URL(LINKS.call));
+// The portfolio's own curve, in its 1440px frame. It runs from right to left.
+const CURVE = [[1760, 258], [1560, 328], [1365, 388], [1207, 419], [1033, 436], [846, 433], [660, 408], [440, 396],
+  [225, 387], [65, 366], [-130, 330], [-330, 280]];
 
-const SKY_CSS = `
-.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.seal{width:58px;height:58px}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.18);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);backdrop-filter:blur(10px);font:600 15px/1 'Space Grotesk';color:#fff}
-.arrow{width:16px;height:16px;flex:none}
-.glass{border-radius:16px;background:rgba(255,255,255,.68);backdrop-filter:blur(14px);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 18px 40px -18px rgba(60,40,140,.45)}
-`;
+// `k` scales the curve, `drop` lowers it, `first` is where the first card rests along it (px).
+// `cards` runs from right to left: 0 to 11 are cells of portfolio/track.webp.
+const LAYOUT = {
+  wide: {
+    height: 642, k: 0.611, drop: 88, size: [112, 140], gap: 125, first: 196,
+    cards: [11, 1, 5, 0, 4, 6, 'candles', 10, 9, 2],
+  },
+  phone: {
+    height: 912, k: 0.415, drop: 512, size: [86, 107], gap: 96, first: 262,
+    cards: [1, 6, 0, 5, 'candles', 10, 4, 2],
+  },
+};
+
+// Catmull-Rom through the points, sampled as [x, y, distance].
+function sample(points) {
+  const out = [];
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const [p0, p1, p2, p3] = [points[Math.max(0, i - 1)], points[i], points[i + 1], points[Math.min(points.length - 1, i + 2)]];
+    for (let step = i ? 1 : 0; step <= 60; step += 1) {
+      const t = step / 60;
+      const at = (a) => 0.5 * (2 * p1[a] + (p2[a] - p0[a]) * t + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * t * t
+        + (3 * p1[a] - p0[a] - 3 * p2[a] + p3[a]) * t ** 3);
+      const [x, y] = [at(0), at(1)];
+      const last = out[out.length - 1];
+      out.push([x, y, last ? last[2] + Math.hypot(x - last[0], y - last[1]) : 0]);
+    }
+  }
+  return out;
+}
+
+function pose(line, distance) {
+  const i = Math.max(1, line.findIndex((p) => p[2] >= distance));
+  const [a, b] = [line[i - 1], line[i]];
+  const t = (distance - a[2]) / (b[2] - a[2]);
+  // Cards face the way they came from, so they tilt with the curve and stay upright.
+  return { x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t, turn: (Math.atan2(a[1] - b[1], a[0] - b[0]) * 180) / Math.PI };
+}
+
+const lineFor = ({ k, drop }) => sample(CURVE.map(([x, y]) => [x * k, y * k + drop]));
+
+// Where every card is, from the right edge to its resting place, slowing down on the way.
+const STEPS = 18;
+export function slide(view) {
+  const layout = LAYOUT[view];
+  const line = lineFor(layout);
+  return layout.cards.map((art, i) => {
+    const rest = layout.first + i * layout.gap;
+    const from = Math.max(0, rest - layout.gap * 6);
+    const path = Array.from({ length: STEPS + 1 }, (_, step) => pose(line, from + (rest - from) * (1 - (1 - step / STEPS) ** 3)));
+    return { id: `c${i}`, art, path };
+  });
+}
+
+const cell = (art) => (art === 'candles'
+  ? `<b class="job"><small>Lead Engineer, 2026</small>Candles</b>`
+  : '');
+const face = (art) => (art === 'candles'
+  ? `background:${C.night} url('${asset('films/candles-home.webp')}') 0 100%/430% auto`
+  : `background:url('${asset('portfolio/track.webp')}') ${(((art % 4) + 0.5) * 1.02 - 0.5) / 0.0308}% ${((Math.floor(art / 4) + 0.5) * 1.02 - 0.5) / 0.0206}%/408% 306%`);
+
+const RING = 'RVACLASSIC · BUILD · COMPETE · CREATE ·';
 
 export const hero = {
   id: 'hero',
-  kind: 'poster',
-  width: W,
+  moving: true,
   link: LINKS.site,
-  alt: `Matt Sim. ${HERO.hello} ${HERO.lead} ${HERO.finalWord} ${[...HERO.sub, ...HERO.roles].join(', ')}. `
-    + HERO.stats.map((s) => `${s.value} ${s.label}`).join(', ') + '.',
-  css: () => `${SKY_CSS}
-#card{width:${W}px;height:660px}
-.sky{height:740px;object-position:50% 0}
-.marquee{position:absolute;left:-30px;top:318px;white-space:nowrap;font-size:172px;line-height:1;text-transform:uppercase;
-  color:rgba(255,255,255,.13);-webkit-text-stroke:2px rgba(255,255,255,.55)}
-.scene{position:absolute;left:50%;bottom:-30px;width:500px;transform:translateX(-50%);filter:drop-shadow(0 30px 40px rgba(40,30,110,.32))}
-.top{position:absolute;left:28px;right:28px;top:26px;display:flex;justify-content:space-between;align-items:center}
-.copy{position:absolute;left:0;right:0;top:46px;padding:0 64px;text-align:center;color:#fff}
-.hey{font:500 21px/1 'Space Grotesk';margin-bottom:16px}
-h1{font:700 47px/1.07 Saira;letter-spacing:-.02em;text-shadow:0 2px 26px rgba(30,40,130,.28)}
-.final{display:inline-block;padding:0 .16em .02em;border-radius:.16em;background:${BRAND.lavender};color:${BRAND.obsidian};
-  text-shadow:none;transform:rotate(-2deg)}
-.sub{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:5px;
-  font:500 16.5px/1.25 'Space Grotesk';text-shadow:0 1px 12px rgba(40,50,150,.72),0 0 2px rgba(30,24,80,.45)}
-.sub .row{display:flex;justify-content:center;flex-wrap:nowrap;gap:10px;max-width:100%}
-.sub .row span{white-space:nowrap}
-.sub .row span+span::before{content:'·';margin-right:10px;opacity:.75}
-.stat{position:absolute;bottom:34px;padding:16px 20px 15px}
-.stat.left{left:34px}.stat.right{right:34px;text-align:right}
-.stat b{display:block;font:800 46px/1 Saira;letter-spacing:-.02em;color:${BRAND.ink}}
-.stat span{display:block;margin-top:7px;font:500 16px/1.25 'Space Grotesk';color:${BRAND.graphite};white-space:nowrap}
-`,
-  html: () => `
-<div id="card" class="poster">
-  <img class="sky" src="${asset('site/hero-sky.jpg')}" alt="">
-  <div class="marquee display" aria-hidden="true">BUILD·COMPETE·CREATE·BUILD·COMPETE·CREATE·</div>
-  <img class="scene" src="${asset('site/hero-scene.png')}" alt="">
-  <div class="top">
-    <img class="seal" src="${asset('brand/rvaclassic-primary.svg')}" alt="">
-    <span class="pill">rvaclassic.xyz ${ARROW}</span>
-  </div>
-  <div class="copy">
-    <p class="hey">${esc(HERO.hello)}</p>
-    <h1>${esc(HERO.lead)} <span class="final">${esc(HERO.finalWord)}</span></h1>
-    <p class="sub">
-      <span class="row">${HERO.sub.map((s) => `<span>${esc(s)}</span>`).join('')}</span>
-      <span class="row">${HERO.roles.map((s) => `<span>${esc(s)}</span>`).join('')}</span>
-    </p>
-  </div>
-  ${HERO.stats.map((s, i) => `<div class="stat glass ${i ? 'right' : 'left'}"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('\n  ')}
-</div>`,
-};
+  alt: `Matt Sim, RVAClassic. ${plain(HERO.lines.join(' '))} ${HERO.hello} ${HERO.roles.join('. ')}. `
+    + 'A sculpted head wrapped in purple tape printed SHIPPED, with cards of my work passing behind it.',
+  css: (view) => {
+    const { height, size: [w, h] } = LAYOUT[view];
+    return `
+.hero{height:${height}px;padding:0}
+.c{position:absolute;left:${-w / 2}px;top:${-h / 2}px;width:${w}px;height:${h}px;border-radius:10px;
+  box-shadow:0 10px 20px -8px rgba(23,16,31,.45),0 1px 4px rgba(23,16,31,.16)}
+.job{position:absolute;left:10%;right:6%;bottom:9%;font:400 ${w * 0.215}px/1 'DM Serif';letter-spacing:-.02em;color:#fff}
+.job small{display:block;margin-bottom:.35em;font:500 ${w * 0.078}px/1.2 Inter;letter-spacing:0;color:#D8D3DE}
+.over{position:absolute;inset:0}
+.bust{position:absolute;left:-76px;top:125px;width:600px}
+.brand{position:absolute;left:34px;top:26px;display:flex;align-items:center;gap:11px;font:400 25px/1 'DM Serif';letter-spacing:-.01em}
+.brand img{width:40px;height:40px}
+.hero .pill{position:absolute;right:34px;top:26px;font-size:15px;padding:11px 16px 11px 18px}
+h1{position:absolute;right:36px;top:96px;font-size:51px;line-height:.99;letter-spacing:-.04em;text-align:right;white-space:nowrap}
+h1 span{display:block}
+.who{position:absolute;right:36px;bottom:30px;width:336px}
+.who b{display:block;margin-bottom:8px;font:400 28px/1.1 'DM Serif';letter-spacing:-.015em}
+.who p{font-size:14.8px;line-height:1.5;color:${C.ink}}
+.nb{white-space:nowrap}
+.badge{position:absolute;left:24px;bottom:26px;width:104px;height:104px;border-radius:50%;background:${C.paper}}
+.badge svg:first-child{width:100%;height:100%}
+.badge text{font:600 12.6px Inter;fill:${C.ink}}
+.badge .ar{position:absolute;left:34px;top:34px;width:36px;height:36px;color:${C.purple}}
 
-export const cta = {
-  id: 'cta',
-  kind: 'poster',
-  width: W,
-  link: LINKS.call,
-  alt: `${CTA.title} ${CTA.line} `
-    + CTA.offers.map((o) => `${o.name}: ${o.price}. ${o.note}`).join(' ') + ` ${CTA.button} at ${CALL_HOST}, or email ${EMAIL}.`,
-  css: () => `${SKY_CSS}
-#card{width:${W}px;height:470px}
-.sky{height:620px;object-position:50% 0}
-.seal{position:absolute;right:30px;top:28px}
-.copy{position:absolute;left:48px;top:48px;right:140px;color:#fff}
-h2{font:800 66px/1 Saira;letter-spacing:-.02em;text-shadow:0 2px 26px rgba(30,40,130,.3)}
-.line{margin-top:14px;font:500 21px/1.35 'Space Grotesk';text-shadow:0 1px 14px rgba(40,50,150,.55)}
-.offers{position:absolute;left:40px;right:40px;bottom:118px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.offer{padding:18px 20px 17px}
-.offer h3{font:600 17px/1.3 'Space Grotesk';color:${BRAND.graphite};text-wrap:balance}
-.offer b{display:block;margin-top:8px;font:800 40px/1 Saira;letter-spacing:-.02em;color:${BRAND.ink}}
-.offer p{margin-top:8px;font:500 14.5px/1.35 'Space Grotesk';color:${BRAND.mutedLight}}
-.btn{position:absolute;left:40px;bottom:38px;display:inline-flex;align-items:center;gap:12px;padding:17px 24px;border-radius:14px;
-  background:${BRAND.cta};color:#fff;font:700 21px/1 'Space Grotesk';box-shadow:0 18px 36px -16px rgba(60,20,110,.7)}
-.btn .arrow{width:20px;height:20px}
-.host{position:absolute;right:40px;bottom:40px;text-align:right;font:600 15px/1.45 'Space Grotesk';color:${BRAND.graphite}}
-`,
-  html: () => `
-<div id="card" class="poster">
-  <img class="sky" src="${asset('site/hero-sky.jpg')}" alt="">
-  <img class="seal" src="${asset('brand/rvaclassic-primary.svg')}" alt="">
-  <div class="copy">
-    <h2>${esc(CTA.title)}</h2>
-    <p class="line">${esc(CTA.line)}</p>
+.phone .bust{left:-34px;top:509px;width:470px}
+.phone .brand{left:26px;top:26px}
+.phone .hero .pill{right:24px;top:25px}
+.phone h1{left:26px;right:auto;top:98px;font-size:54px;line-height:.98;text-align:left}
+.phone .who{left:26px;right:22px;top:330px;bottom:auto;width:auto}
+.phone .who b{font-size:29px}
+.phone .who p{font-size:16px;line-height:1.48}
+.phone .badge{display:none}
+`;
+  },
+  html: (view) => `
+<div id="card" class="poster paper hero">
+  <div class="drift">${slide(view).map(({ id, art, path }) => {
+    const { x, y, turn } = path[path.length - 1];
+    return `<i class="c" id="${id}" style="transform:translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${turn.toFixed(2)}deg);${face(art)}">${cell(art)}</i>`;
+  }).join('')}</div>
+  <div class="over">
+    <img class="bust" src="${asset('portfolio/bust.webp')}" alt="">
+    <span class="brand"><img src="${asset('brand/rvaclassic-primary.svg')}" alt="">RVAClassic</span>
+    <span class="pill">rvaclassic.xyz ${OUT}</span>
+    <h1>${(view === 'phone' ? [...HERO.lines.slice(0, 2), 'content that', '*converts.*'] : HERO.lines).map((line) => `<span>${rich(line)}</span>`).join(' ')}</h1>
+    <div class="who"><b>${esc(HERO.hello)}</b><p>${esc(HERO.roles.join('. ')).replace('Ex-Velocity', '<span class="nb">Ex-Velocity</span>')}.</p></div>
+    <div class="badge" aria-hidden="true"><svg viewBox="0 0 142 142"><defs><path id="ring" d="M71 17a54 54 0 1 1 0 108 54 54 0 1 1 0-108"/></defs><text><textPath href="#ring" textLength="335" lengthAdjust="spacing">${RING}</textPath></text></svg>${STAR}</div>
   </div>
-  <div class="offers">
-    ${CTA.offers.map((o) => `<div class="offer glass"><h3>${esc(o.name)}</h3><b>${esc(o.price)}</b><p>${esc(o.note)}</p></div>`).join('\n    ')}
-  </div>
-  <span class="btn">${esc(CTA.button)} ${ARROW}</span>
-  <span class="host">${esc(CALL_HOST)}<br>or email ${esc(EMAIL)}</span>
 </div>`,
 };

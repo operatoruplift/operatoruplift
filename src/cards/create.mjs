@@ -1,114 +1,151 @@
 // Create: events, then films, interviews and speaking, then articles.
-import { EVENTS, LINKS, MEDIA, PRESS } from '../content.mjs';
-import { BRAND, asset, esc } from '../theme.mjs';
-
-const W = 880;
-const LINE = 'rgba(244,244,246,.1)';
+import { EVENTS, LINKS, MEDIA, PRESS, SECTIONS } from '../content.mjs';
+import { PLAY, asset, esc, plain, rich, tape } from '../theme.mjs';
 
 export const events = {
   id: 'events',
-  kind: 'poster',
-  width: W,
   link: LINKS.events,
-  alt: `${EVENTS.title} ${EVENTS.line} `
-    + EVENTS.stats.map((s) => `${s.value} ${s.unit}: ${s.title}, ${s.org}. ${s.role}`).join(' '),
+  alt: `${SECTIONS.create.word}. ${SECTIONS.create.line} ${plain(EVENTS.title)} ${EVENTS.line} ${EVENTS.total.value} ${EVENTS.total.label}. `
+    + `${EVENTS.stages.map((s) => `${s.caption}.`).join(' ')} `
+    + EVENTS.rows.map((r) => `${r.title}, ${r.org}: ${r.value} ${r.unit}, ${r.people}. ${r.role}`).join(' '),
   css: () => `
-#card{width:${W}px;padding:46px 48px 40px}
-h2{font-size:50px}
-.line{margin-top:12px;max-width:640px;font:400 19px/1.5 'Space Grotesk';color:${BRAND.mutedDark}}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
-.stat{padding:22px 22px 20px;border-radius:14px;background:rgba(244,244,246,.04);box-shadow:inset 0 0 0 1px ${LINE}}
-.stat b{font:800 56px/1 Saira;letter-spacing:-.02em;color:${BRAND.lavender}}
-.stat b small{margin-left:8px;font:600 18px/1 'Space Grotesk';letter-spacing:.02em;color:${BRAND.white}}
-.stat h3{margin-top:14px;font:600 20px/1.25 'Space Grotesk'}
-.stat h3 span{font-weight:400;color:${BRAND.mutedDark}}
-.stat p{margin-top:6px;font:400 16px/1.45 'Space Grotesk';color:${BRAND.mutedDark}}
-.photos{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-top:14px}
-.photos figure{position:relative;height:176px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px ${LINE}}
-.photos img{width:100%;height:100%;object-fit:cover}
-.photos figcaption{position:absolute;left:10px;bottom:10px;padding:6px 10px;border-radius:999px;background:rgba(10,10,12,.74);
-  font:600 13px/1 'Space Grotesk'}
+.bring{display:grid;grid-template-columns:1fr 262px;gap:32px;align-items:end;margin-top:44px}
+.bring h3{font-size:46px}
+.bring .lead{margin-top:12px;font-size:16px;line-height:1.5}
+.total{padding-left:22px;border-left:1px solid var(--line);font-size:15px;line-height:1.4;color:var(--mute)}
+.total b{display:block;margin-bottom:6px;font:400 60px/1 'DM Serif';letter-spacing:-.03em;color:var(--accent)}
+.stages{display:grid;grid-template-columns:173px 1fr 161px;gap:16px;margin-top:36px}
+.stages figure,.photos figure{position:relative}
+.stages img{width:100%;height:216px;object-fit:cover;object-position:50% 20%;border-radius:12px}
+figcaption{margin-top:9px;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.table{margin-top:32px;border-top:1px solid var(--line)}
+.table li{display:grid;grid-template-columns:1fr 226px 262px;gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.table .cols{padding:10px 0 9px;font-size:13.5px;font-weight:500;color:var(--mute)}
+.table h4{font-size:25px;line-height:1.1}
+.table h4 small{display:block;margin-top:4px;font:400 14px/1.35 Inter;letter-spacing:0;color:var(--mute)}
+.scale{font-size:14px;line-height:1.35;color:var(--mute)}
+.scale b{font:400 32px/1 'DM Serif';letter-spacing:-.02em;color:var(--accent)}
+.scale strong{margin-left:7px;font-weight:600;color:#17101F}
+.scale span{display:block;margin-top:3px}
+.role{font-size:14.5px;line-height:1.45;color:var(--text)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.photos img{width:100%;height:146px;object-fit:cover;border-radius:12px}
+.phone .bring{display:block;margin-top:34px}
+.phone .bring h3{font-size:42px}
+.phone .bring .lead{font-size:17.5px}
+.phone .total{margin-top:22px;padding:0;border:0;font-size:17px}
+.phone .total b{display:inline;margin:0 9px 0 0;font-size:54px}
+.phone .stages{grid-template-columns:1fr 1fr;gap:22px 14px;margin-top:30px}
+.phone .stages figure:nth-child(2){grid-column:1/-1;order:-1}
+.phone .stages img{height:234px}
+.phone .stages figure:nth-child(3) img{background:#08080A;object-fit:contain}
+.phone .stages figure:nth-child(2) img{height:244px}
+.phone figcaption{font-size:14.5px}
+.phone .table .cols{display:none}
+.phone .table li{display:block;padding:18px 0 19px}
+.phone .table h4{font-size:29px}
+.phone .table h4 small{display:inline;margin-left:8px;font-size:15.5px}
+.phone .scale{margin-top:6px;font-size:16px}
+.phone .scale b{font-size:36px}
+.phone .scale span{display:inline;margin-left:9px}
+.phone .role{margin-top:4px;font-size:16.5px}
+.phone .photos{gap:12px}
+.phone .photos img{height:104px;border-radius:10px}
+.phone .photos figcaption{font-size:14px;line-height:1.3}
 `,
   html: () => `
-<div id="card" class="poster">
-  <div class="glow" style="width:380px;height:380px;left:-160px;top:-170px;background:${BRAND.lavender};opacity:.2"></div>
-  <h2 class="display">${esc(EVENTS.title)}</h2>
-  <p class="line">${esc(EVENTS.line)}</p>
-  <div class="stats">
-    ${EVENTS.stats.map((s) => `<div class="stat"><b>${esc(s.value)}<small>${esc(s.unit)}</small></b><h3>${esc(s.title)} <span>· ${esc(s.org)}</span></h3><p>${esc(s.role)}</p></div>`).join('\n    ')}
-  </div>
-  <div class="photos">
-    ${EVENTS.photos.map((p) => `<figure><img src="${asset(p.src)}" alt=""><figcaption>${esc(p.caption)}</figcaption></figure>`).join('\n    ')}
-  </div>
+<div id="card" class="poster events">
+  <div class="head"><h2>${esc(SECTIONS.create.word)}</h2><p class="lead">${esc(SECTIONS.create.line)}</p></div>
+  <div class="bring"><div><h3>${rich(EVENTS.title)}</h3><p class="lead">${esc(EVENTS.line)}</p></div>
+    <p class="total"><b>${esc(EVENTS.total.value)}</b>${esc(EVENTS.total.label)}</p></div>
+  <div class="stages">${EVENTS.stages.map((s, i) => `<figure>${i === 1 ? tape('left:50%;top:-16px;margin-left:-75px;transform:rotate(-4deg)') : ''}<img src="${asset(s.src)}" alt=""><figcaption>${esc(s.caption)}</figcaption></figure>`).join('')}</div>
+  <ul class="table"><li class="cols">${EVENTS.columns.map((c) => `<span>${esc(c)}</span>`).join('')}</li>
+    ${EVENTS.rows.map((r) => `<li><h4>${esc(r.title)}<small>${esc(r.org)}</small></h4><p class="scale"><b>${esc(r.value)}</b><strong>${esc(r.unit)}</strong><span>${esc(r.people)}</span></p><p class="role">${esc(r.role)}</p></li>`).join('\n    ')}</ul>
+  <div class="photos">${EVENTS.photos.map((p) => `<figure><img src="${asset(p.src)}" alt=""><figcaption>${esc(p.caption)}</figcaption></figure>`).join('')}</div>
 </div>`,
 };
 
 export const media = {
   id: 'media',
-  kind: 'poster',
-  width: W,
-  link: LINKS.press,
-  alt: `${MEDIA.title} ` + MEDIA.stats.map((s) => `${s.value} ${s.label}.`).join(' ') + ' Interviews: '
-    + MEDIA.interviews.map((i) => `${i.outlet}, ${i.title}`).join('; ') + `. ${MEDIA.podcasts.join('. ')}. `
-    + `Speaking and pitches: ${MEDIA.speaking.join(', ')}. `
-    + `Highlights: ${MEDIA.highlights.join('; ')}. Client films: ${MEDIA.films}`,
+  tone: 'night',
+  link: LINKS.creator,
+  alt: `${plain(MEDIA.title)} ${MEDIA.reach.map((s) => `${s.value} ${s.label}.`).join(' ')} ${MEDIA.clips.map((c) => `${c.title}: ${c.views}.`).join(' ')} ${MEDIA.clipsNote} `
+    + `${MEDIA.interviewsTitle}: ${MEDIA.interviews.map((i) => `${i.outlet}, ${i.title}`).join('; ')}. `
+    + MEDIA.lists.map((l) => `${l.title}: ${l.items.join('; ')}.`).join(' '),
   css: () => `
-#card{width:${W}px;padding:46px 48px 38px}
-h2{font-size:50px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
-.stats div{padding:18px 20px;border-radius:14px;background:rgba(244,244,246,.04);box-shadow:inset 0 0 0 1px ${LINE}}
-.stats b{display:block;font:800 46px/1 Saira;letter-spacing:-.02em;color:${BRAND.lavender}}
-.stats span{display:block;margin-top:8px;font:500 15.5px/1.35 'Space Grotesk';color:${BRAND.mutedDark}}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
-.thumbs img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;box-shadow:0 0 0 1px ${LINE}}
-.thumbs .label{margin-top:12px;font-size:11.5px;color:${BRAND.lavender}}
-.thumbs h3{margin-top:7px;font:600 15.5px/1.3 'Space Grotesk'}
-.foot{margin-top:26px;padding-top:22px;border-top:1px solid ${LINE};display:grid;grid-template-columns:150px 1fr;gap:16px 18px;align-items:baseline}
-.foot dt{color:${BRAND.white};font:600 13px/1.4 'Space Grotesk';letter-spacing:.14em;text-transform:uppercase}
-.foot dd{font:400 16.5px/1.5 'Space Grotesk';color:${BRAND.mutedDark}}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills span{padding:7px 12px;border-radius:999px;background:rgba(244,244,246,.06);box-shadow:inset 0 0 0 1px rgba(244,244,246,.14);font:500 14.5px/1 'Space Grotesk';color:${BRAND.white}}
+.media h2{font-size:66px}
+.reach{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:20px;margin-top:34px}
+.reach b{display:block;font:400 56px/1 'DM Serif';letter-spacing:-.03em;color:var(--accent)}
+.reach span{display:block;margin-top:8px;font-size:14.5px;line-height:1.35;color:var(--text)}
+.clips{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;margin-top:34px}
+.clips li{position:relative;height:208px;border-radius:12px;overflow:hidden}
+.clips li.wide{grid-column:span 2}
+.clips img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clips li::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,9,20,.05) 26%,rgba(13,9,20,.8) 66%,rgba(13,9,20,.95))}
+.clips p{position:absolute;z-index:1;left:11px;right:9px;bottom:11px;font:400 18.5px/1.08 'DM Serif';letter-spacing:-.01em}
+.clips small{display:block;margin-top:6px;font:500 13px/1.3 Inter;letter-spacing:0;color:var(--accent)}
+.clips li.wide::after{background:linear-gradient(0deg,rgba(13,9,20,.92),rgba(13,9,20,.5) 18%,rgba(13,9,20,.02) 36%,rgba(13,9,20,.06) 54%,rgba(13,9,20,.84))}
+.clips .wide p{font-size:25px;top:12px;bottom:11px;left:14px;right:40px;display:flex;flex-direction:column;justify-content:space-between}
+.clips .ar{position:absolute;z-index:1;right:10px;top:10px;width:18px;height:18px}
+.media h3{margin:38px 0 16px;font-size:32px}
+.talks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 16px}
+.talks img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.talks .kind{margin-top:11px;font-size:13.5px}
+.talks h4{margin-top:3px;font-size:19.5px;line-height:1.14}
+.lists{margin-top:36px;border-top:1px solid var(--line)}
+.lists div{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.lists dt{font-size:15px;font-weight:600;line-height:1.5}
+.lists dd{font-size:15px;line-height:1.55;color:var(--text)}
+.lists i{margin:0 .5em;font-style:normal;color:var(--accent)}
+.phone .media h2{font-size:55px}
+.phone .reach{grid-template-columns:1fr 1fr;gap:24px 18px}
+.phone .reach span{font-size:16px}
+.phone .clips{grid-template-columns:1fr 1fr;gap:12px}
+.phone .clips li{height:206px}
+.phone .clips li.wide{order:-1;height:216px}
+.phone .clips p{left:14px;bottom:13px;font-size:22px}
+.phone .clips .wide p{font-size:28px}
+.phone .clips small{font-size:15px}
+.phone .media h3{font-size:36px}
+.phone .talks{grid-template-columns:1fr 1fr;gap:26px 14px}
+.phone .talks .kind{font-size:14.5px}
+.phone .talks h4{font-size:21px}
+.phone .lists div{display:block;padding:16px 0 17px}
+.phone .lists dt{font-size:17px}
+.phone .lists dd{margin-top:3px;font-size:16.5px}
 `,
   html: () => `
-<div id="card" class="poster">
-  <div class="glow" style="width:380px;height:380px;right:-150px;top:-170px;background:${BRAND.cta};opacity:.4"></div>
-  <h2 class="display">${esc(MEDIA.title)}</h2>
-  <div class="stats">${MEDIA.stats.map((s) => `<div><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>
-  <div class="thumbs">
-    ${MEDIA.interviews.map((i) => `<figure><img src="${asset(i.thumb)}" alt=""><p class="label">${esc(i.outlet)}</p><h3>${esc(i.title)}</h3></figure>`).join('\n    ')}
-  </div>
-  <dl class="foot">
-    <dt>Speaking</dt><dd class="pills">${MEDIA.speaking.map((s) => `<span>${esc(s)}</span>`).join('')}</dd>
-    <dt>Highlights</dt><dd class="pills">${MEDIA.highlights.map((s) => `<span>${esc(s)}</span>`).join('')}</dd>
-    <dt>Podcasts</dt><dd>${MEDIA.podcasts.map(esc).join('<br>')}</dd>
-    <dt>Client films</dt><dd>${esc(MEDIA.films)}</dd>
-  </dl>
+<div id="card" class="poster night media">
+  <h2>${rich(MEDIA.title)}</h2>
+  <ul class="reach">${MEDIA.reach.map((s) => `<li><b>${esc(s.value)}</b><span>${esc(s.label)}</span></li>`).join('')}</ul>
+  <ul class="clips">${MEDIA.clips.map((c) => `<li class="${c.wide ? 'wide' : ''}"><img src="${asset(c.still)}" alt="">${PLAY}<p>${esc(c.title)}<small>${esc(c.views)}</small></p></li>`).join('')}</ul>
+  <h3>${esc(MEDIA.interviewsTitle)}</h3>
+  <ul class="talks">${MEDIA.interviews.map((i) => `<li><img src="${asset(i.thumb)}" alt=""><p class="kind">${esc(i.outlet)}</p><h4>${esc(i.title)}</h4></li>`).join('')}</ul>
+  <dl class="lists">${MEDIA.lists.map((l) => `<div><dt>${esc(l.title)}</dt><dd>${l.items.map(esc).join('<i>·</i>')}</dd></div>`).join('')}</dl>
 </div>`,
 };
 
 export const press = {
   id: 'press',
-  kind: 'poster',
-  width: W,
   link: LINKS.articles,
-  alt: `${PRESS.title}: ` + PRESS.articles.map((a) => `${a.outlet}, "${a.title}"`).join('; ') + ` (${PRESS.tag.toLowerCase()}).`,
+  alt: `${plain(PRESS.title)}: ${PRESS.articles.map((a) => `${a.outlet}, "${a.title}"`).join('; ')} (${PRESS.tag.toLowerCase()}).`,
   css: () => `
-#card{width:${W}px;padding:44px 48px 40px}
-.head{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
-h2{font-size:50px}
-.head .label{color:${BRAND.mutedDark}}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
-article{display:flex;flex-direction:column;padding:22px 20px 20px;border-radius:14px;background:rgba(244,244,246,.04);box-shadow:inset 0 0 0 1px ${LINE}}
-article img{height:26px;max-width:100%;object-fit:contain;object-position:left center}
-article h3{margin-top:18px;font:700 22px/1.16 Saira;letter-spacing:-.01em}
-article p{margin-top:auto;padding-top:16px;font:500 14.5px/1 'Space Grotesk';color:${BRAND.lavender}}
+.press h2{font-size:66px}
+.articles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.articles figure{display:grid;place-items:center;height:132px;border-radius:12px;background:#0D0914}
+.articles img{height:30px;max-width:76%;object-fit:contain}
+.articles h3{margin-top:16px;font-size:23.5px;line-height:1.12}
+.articles .kind{margin-top:8px;font-size:14px}
+.phone .press h2{font-size:55px}
+.phone .articles{grid-template-columns:1fr;gap:22px}
+.phone .articles li{display:grid;grid-template-columns:136px 1fr;gap:0 18px;align-items:center}
+.phone .articles figure{grid-row:span 2;height:104px}
+.phone .articles h3{align-self:end;margin:0;font-size:23.5px}
+.phone .articles .kind{align-self:start;margin-top:6px;font-size:15px}
 `,
   html: () => `
-<div id="card" class="poster">
-  <div class="glow" style="width:360px;height:360px;left:-160px;bottom:-200px;background:${BRAND.lavender};opacity:.18"></div>
-  <div class="head"><h2 class="display">${esc(PRESS.title)}</h2><p class="label">${esc(PRESS.tag)}</p></div>
-  <div class="grid">
-    ${PRESS.articles.map((a) => `<article><img src="${asset(a.logo)}" alt=""><h3>${esc(a.title)}</h3><p>${esc(a.outlet)}</p></article>`).join('\n    ')}
-  </div>
+<div id="card" class="poster press">
+  <h2>${rich(PRESS.title)}</h2>
+  <ul class="articles">${PRESS.articles.map((a) => `<li><figure><img src="${asset(a.logo)}" alt=""></figure><h3>${esc(a.title)}</h3><p class="kind">${esc(a.outlet)} · ${esc(PRESS.tag)}</p></li>`).join('')}</ul>
 </div>`,
 };
