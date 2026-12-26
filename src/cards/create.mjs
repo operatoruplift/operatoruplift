@@ -1,5 +1,5 @@
-// Create: events, then films, interviews and speaking, then articles.
-import { EVENTS, FILM, LINKS, MEDIA, PRESS, SECTIONS } from '../content.mjs';
+// Create: events, then films, posts on X, interviews and speaking, then articles.
+import { EVENTS, FILM, LINKS, MEDIA, POSTS, PRESS, SECTIONS } from '../content.mjs';
 import { PLAY, asset, esc, plain, rich, tape } from '../theme.mjs';
 
 export const events = {
@@ -98,6 +98,52 @@ export const film = {
   <img src="${asset(FILM.still)}" alt="">
   <div class="film-t"><div><p class="kind">${esc(FILM.kicker)}</p><h2>${rich(FILM.title)}</h2></div>
     <div><p class="lead">${esc(FILM.line)}</p><span class="pill">${esc(FILM.cta)} ${PLAY}</span></div></div>
+</div>`,
+};
+
+export const posts = {
+  id: 'posts',
+  link: LINKS.posts,
+  alt: `${plain(POSTS.title)} ${POSTS.line} ${POSTS.cards.map((c) => `${c.title}: ${c.views}.`).join(' ')} Then ${POSTS.more.map((m) => `${m.title.replace(/\?$/, '')} (${m.note}): ${m.views}`).join('; ')}. ${POSTS.note}`,
+  css: () => `
+.posts h2{font-size:76px;line-height:.96}
+.posts .lead{margin-top:14px;font-size:18px;line-height:1.5}
+.xs{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;margin-top:32px}
+.xs li{position:relative;height:212px;border-radius:12px;overflow:hidden;background:#221433;color:#fff}
+.xs li.wide{grid-column:span 2}
+.xs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xs li::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,9,20,.05) 26%,rgba(13,9,20,.8) 64%,rgba(13,9,20,.95))}
+.xs li.wide::after{background:linear-gradient(180deg,rgba(13,9,20,0) 36%,rgba(13,9,20,.78) 72%,rgba(13,9,20,.95))}
+.xs p{position:absolute;z-index:1;left:11px;right:9px;bottom:11px;font:400 18.5px/1.08 'DM Serif';letter-spacing:-.01em}
+.xs .wide p{left:14px;font-size:25px}
+.xs small{display:block;margin-top:6px;font:500 13px/1.3 Inter;letter-spacing:0;color:#C3A1F2}
+.xmore{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;margin-top:26px;border-top:1px solid var(--line)}
+.xmore li{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.xmore h4{font:600 15px/1.35 Inter;letter-spacing:0}
+.xmore span{font-size:13.5px;line-height:1.4;color:var(--mute)}
+.xmore b{grid-area:1/2/3/3;font:400 25px/1 'DM Serif';letter-spacing:-.02em;color:var(--accent)}
+.posts .fine{margin-top:20px;font-size:14px;color:var(--mute)}
+.phone .posts h2{font-size:60px}
+.phone .posts .lead{font-size:18px}
+.phone .xs{grid-template-columns:1fr 1fr;gap:12px}
+.phone .xs li{height:232px}
+.phone .xs li.wide{height:222px}
+.phone .xs p{left:14px;bottom:13px;font-size:22px}
+.phone .xs .wide p{font-size:28px}
+.phone .xs small{font-size:15px}
+.phone .xmore{grid-template-columns:1fr}
+.phone .xmore li{padding:14px 0}
+.phone .xmore h4{font-size:17.5px}
+.phone .xmore span{font-size:15.5px}
+.phone .xmore b{font-size:30px}
+.phone .posts .fine{font-size:15.5px;line-height:1.45}
+`,
+  html: () => `
+<div id="card" class="poster posts">
+  <h2>${rich(POSTS.title)}</h2><p class="lead">${esc(POSTS.line)}</p>
+  <ul class="xs">${POSTS.cards.map((c) => `<li class="${c.wide ? 'wide' : ''}"><img src="${asset(c.still)}" alt=""${c.focus ? ` style="object-position:${c.focus}"` : ''}><p>${esc(c.title)}<small>${esc(c.views)}</small></p></li>`).join('')}</ul>
+  <ul class="xmore">${POSTS.more.map((m) => `<li><h4>${esc(m.title)}</h4><span>${esc(m.note)}</span><b>${esc(m.views)}</b></li>`).join('')}</ul>
+  <p class="fine">${esc(POSTS.note)}</p>
 </div>`,
 };
 

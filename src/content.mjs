@@ -21,6 +21,7 @@ export const LINKS = {
   candles: 'https://www.buycandles.xyz/',
   consensus: 'https://consensus.rvaclassic.xyz/',
   film: 'https://x.com/RVAClassic/status/2135783075942670346',
+  posts: 'https://rvaclassic.xyz/#on-x',
   uplift: 'https://operatoruplift.com/',
   call: 'https://cal.com/rvaclassic/15min',
   email: `mailto:${EMAIL}`,
@@ -31,6 +32,7 @@ export const LINKS = {
 // Facts that appear on more than one card.
 const PRIZE_FINISHES = '20';
 const DOOR_SALES = '$1M+';
+const X_VIEWS = '1.2M+'; // the public counts of 200 of his own posts, added up on 26 December 2026
 
 export const HERO = {
   hello: 'Hey, I am Matt.',
@@ -285,6 +287,35 @@ export const FILM = {
   cta: 'Watch the film',
 };
 
+// Posts on X, most viewed first. The same pictures and counts as the portfolio's On X row.
+export const POSTS = {
+  title: `${X_VIEWS} views *on X.*`,
+  line: 'Added up across 200 of my own posts. These did best.',
+  cards: [
+    { still: 'posts/sf-snow.webp', title: 'Just move to SF', views: '156K views' },
+    { still: 'posts/one-way.webp', title: 'Leaving it all behind', views: '99K views', focus: '50% 12%' },
+    { still: 'posts/toly.webp', title: 'Same same but different', views: '38.7K views, with @toly', wide: true, focus: '50% 12%' },
+    { still: 'posts/halo-montage.webp', title: 'We back', views: '28.6K views' },
+    { still: 'posts/binance-danang.webp', title: 'Binance in Da Nang', views: '27.8K views' },
+    { still: 'posts/bags-sponsor.webp', title: 'Bags joins as our sponsor', views: '28.5K views', wide: true, focus: '50% 0' },
+    { still: 'posts/clix-headshot.webp', title: 'I sniped Clix on stream', views: '25.4K views' },
+    { still: 'site/interview-bephrem.webp', title: 'Turning my life around', views: '17.9K views' },
+    { still: 'posts/london.webp', title: 'Three wins in 24 hours', views: '16.3K views' },
+    { still: 'posts/dflow-stage.webp', title: 'DFlow hackathon win', views: '13K views' },
+  ],
+  more: [
+    { title: 'What are you hiding, Spacestation?', note: 'Halo esports, Nov 2023', views: '42K' },
+    { title: 'Day 59: shipping in stealth', note: 'Nov 2025', views: '15.3K' },
+    { title: 'From the trenches to $11m mansions', note: 'Nov 2025', views: '13.8K' },
+    { title: 'Day 183: meeting Superteam Thailand', note: 'Sep 2026', views: '13K' },
+    { title: 'Captain in the $20,000 Peach Playoffs', note: 'Fortnite Ballistic, Dec 2024', views: '11K' },
+    { title: 'Dope', note: 'Halo Infinite clip, Oct 2023', views: '10.6K' },
+    { title: 'Zero Build money scrims, hosted by me', note: 'Fortnite, Feb 2025', views: '10.2K' },
+    { title: 'Day 116: a Superteam Malaysia grant', note: 'Network School, Jun 2026', views: '9.3K' },
+  ],
+  note: 'Views counted 26 December 2026. “Turning my life around” was posted by @bephrem. Every post is linked on rvaclassic.xyz.',
+};
+
 export const MEDIA = {
   title: 'On camera, *and behind it.*',
   // Read on 26 December 2026; LinkedIn in October.
@@ -292,7 +323,7 @@ export const MEDIA = {
     { value: '9,796', label: 'X followers' },
     { value: '2,154', label: 'TikTok followers' },
     { value: '7K', label: 'LinkedIn followers' },
-    { value: '38.7K', label: 'views on my pinned X post' },
+    { value: X_VIEWS, label: 'views on my X posts' },
   ],
   clips: [
     { still: 'films/interview-highlights.webp', title: 'Interview highlights', views: '35K views' },
