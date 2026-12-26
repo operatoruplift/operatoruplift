@@ -5,7 +5,7 @@ import { C, OUT, asset, esc, icon, plain, rich, tape } from '../theme.mjs';
 export const uplift = {
   id: 'uplift',
   link: LINKS.uplift,
-  alt: `${SECTIONS.build.word}. ${SECTIONS.build.line} ${UPLIFT.kicker}: ${UPLIFT.name} ${UPLIFT.tagline} ${UPLIFT.body} `
+  alt: `${SECTIONS.build.word}. ${SECTIONS.build.line} ${UPLIFT.kicker}: ${UPLIFT.name} ${UPLIFT.tagline.join(' ')} ${UPLIFT.body} `
     + `${UPLIFT.badges.join(', ')}. ${UPLIFT.cta}. So far: ${RECEIPTS.map((r) => `${r.value}: ${r.title}, ${r.sub}.`).join(' ')}`,
   css: () => `
 .build{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 34px}
@@ -14,9 +14,9 @@ export const uplift = {
 .copy h3{margin:38px 0 16px;font-size:34px;white-space:nowrap}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
 .badges li{padding:7px 13px;border-radius:99px;background:${C.lilac};color:#4B2378;font-size:14px;font-weight:500;line-height:1.3}
-.screens{position:relative;height:512px;border-radius:26px;background:linear-gradient(170deg,#D9C6F6,#B48EEA)}
+.screens{position:relative;height:512px;border-radius:26px;background:url(${asset('portfolio/uplift-lake.webp')}) 46% 50%/cover}
 .screens div{position:absolute;inset:0;overflow:hidden;border-radius:26px}
-.screens img{position:absolute;border:6px solid ${C.ink};border-radius:27px;box-shadow:0 26px 44px -18px rgba(40,16,70,.55)}
+.screens img{position:absolute;border:6px solid #2A1B12;border-radius:27px;box-shadow:0 26px 44px -14px rgba(30,20,12,.65)}
 .s1{left:-46px;top:92px;width:174px;transform:rotate(-9deg)}
 .s3{right:-46px;top:92px;width:174px;transform:rotate(9deg)}
 .s2{left:67px;top:30px;width:206px;z-index:2}
@@ -40,7 +40,7 @@ export const uplift = {
   <div class="copy">
     <h2>${esc(SECTIONS.build.word)}</h2>
     <p class="kind">${esc(SECTIONS.build.line)}</p>
-    <h3>${esc(UPLIFT.name)}<br><em>${esc(UPLIFT.tagline)}</em></h3>
+    <h3>${esc(UPLIFT.name)}<br><em>${UPLIFT.tagline.map(esc).join('<br>')}</em></h3>
     <p class="lead" style="font-size:17px">${esc(UPLIFT.body)}</p>
     <ul class="badges">${UPLIFT.badges.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
     <span class="pill">${esc(UPLIFT.cta)} ${OUT}</span>
@@ -55,17 +55,21 @@ export const uplift = {
 export const candles = {
   id: 'candles',
   link: LINKS.candles,
-  alt: `${CANDLES.kicker}: ${CANDLES.name} ${CANDLES.tagline} ${CANDLES.body} ${CANDLES.cta}. ${CANDLES.note}`,
+  alt: `${CANDLES.kicker}: ${CANDLES.name} ${CANDLES.tagline} ${CANDLES.body} ${CANDLES.place.value} ${CANDLES.place.label}. ${CANDLES.cta}. ${CANDLES.note}`,
   css: () => `
 .job-card{display:grid;grid-template-columns:488px 1fr;gap:34px;align-items:center;padding:40px 44px 40px 40px}
 .job-card>img{width:100%;border-radius:14px}
 .job-card h3{margin:10px 0 12px;font-size:36px}
 .job-card .lead{margin-bottom:18px;font-size:15.5px;line-height:1.5}
+.job-card .place{display:flex;align-items:center;gap:12px;margin:-2px 0 18px;font-size:14.5px;font-weight:500;line-height:1.35}
+.job-card .place b{font:400 38px/1 'DM Serif';letter-spacing:-.025em;color:var(--accent);white-space:nowrap}
 .job-card .note{margin-top:12px;font-size:13px}
 .phone .job-card{display:block;padding:26px 26px 34px}
 .phone .job-card>img{margin-bottom:24px}
 .phone .job-card h3{font-size:40px}
 .phone .job-card .lead{font-size:18px}
+.phone .job-card .place{font-size:17px}
+.phone .job-card .place b{font-size:46px}
 .phone .job-card .note{font-size:15px}
 `,
   html: () => `
@@ -75,6 +79,7 @@ export const candles = {
     <p class="kind">${esc(CANDLES.kicker)}</p>
     <h3>${esc(CANDLES.name)}<br><em>${esc(CANDLES.tagline)}</em></h3>
     <p class="lead">${esc(CANDLES.body)}</p>
+    <p class="place"><b>${esc(CANDLES.place.value)}</b>${esc(CANDLES.place.label)}</p>
     <span class="pill">${esc(CANDLES.cta)} ${OUT}</span>
     <p class="note">${esc(CANDLES.note)}</p>
   </div>

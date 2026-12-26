@@ -29,4 +29,6 @@ Set `CHROMIUM=/path/to/chrome` to use a browser other than the one Playwright do
 - `assets/portfolio/` is from the portfolio's repository, [send-matt-to-breakpoint](https://github.com/operatoruplift/send-matt-to-breakpoint/blob/main/dist/portfolio/assets/editorial/README.md), which says how each piece was made. The head and shoulders belong to the "Lumen & Co." website template that the portfolio follows; the color and the lettering on the tape were changed.
 - Photos, posters and video stills are Matt's own or show Matt at the event named beside them. The Velocity Esports photo is by Andrew Sim.
 - Logos belong to their owners. The Candles wordmark and homepage picture are from buycandles.xyz.
+- The Operator Uplift screens are captures of the live app as a guest (26 December 2026), and the lake behind them is from its own site.
+- The Last Alive title card is a frame of Matt's film. The Afterglow Da Nang poster is the event's own, from luma.com/8kd0nfau.
 - DM Serif Display and Inter are used under the SIL Open Font License; the license texts are in `assets/fonts/`.
