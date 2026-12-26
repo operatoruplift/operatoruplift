@@ -3,7 +3,7 @@
 import { VIEWS } from '../theme.mjs';
 import { buildsIntro, candles, moreBuilds, tiles, uplift } from './build.mjs';
 import { chips, cta, quotes } from './close.mjs';
-import { events, film, media, press } from './create.mjs';
+import { events, film, media, posts, press } from './create.mjs';
 import { hero } from './hero.mjs';
 import { intro, numbers } from './intro.mjs';
 import { before, pond, pondFacts, wins } from './story.mjs';
@@ -14,7 +14,7 @@ const full = (...cards) => cards.map((card) => ({ layout: 'full', cards: [card] 
 const BLOCKS = [
   ...full(hero, intro, numbers, uplift, candles, buildsIntro),
   ...pairs(tiles).map((row) => ({ layout: 'pair', cards: row })),
-  ...full(moreBuilds, wins, before, pond, pondFacts, events, film, media, press, quotes, cta),
+  ...full(moreBuilds, wins, before, pond, pondFacts, events, film, posts, media, press, quotes, cta),
   { layout: 'chips', cards: chips },
 ];
 

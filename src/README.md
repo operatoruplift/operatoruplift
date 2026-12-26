@@ -30,5 +30,6 @@ Set `CHROMIUM=/path/to/chrome` to use a browser other than the one Playwright do
 - Photos, posters and video stills are Matt's own or show Matt at the event named beside them. The Velocity Esports photo is by Andrew Sim.
 - Logos belong to their owners. The Candles wordmark and homepage picture are from buycandles.xyz.
 - The Operator Uplift screens are captures of the live app as a guest (26 December 2026), and the lake behind them is from its own site.
+- `assets/posts/` holds the pictures of the posts on X: their own photos and frames of their videos, prepared for the portfolio. The boarding pass is drawn from the flight in its post.
 - The Last Alive title card is a frame of Matt's film. The Afterglow Da Nang poster is the event's own, from luma.com/8kd0nfau.
 - DM Serif Display and Inter are used under the SIL Open Font License; the license texts are in `assets/fonts/`.
