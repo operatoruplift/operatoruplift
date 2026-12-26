@@ -1,11 +1,12 @@
 // Create: events, then films, interviews and speaking, then articles.
-import { EVENTS, LINKS, MEDIA, PRESS, SECTIONS } from '../content.mjs';
+import { EVENTS, FILM, LINKS, MEDIA, PRESS, SECTIONS } from '../content.mjs';
 import { PLAY, asset, esc, plain, rich, tape } from '../theme.mjs';
 
 export const events = {
   id: 'events',
   link: LINKS.events,
   alt: `${SECTIONS.create.word}. ${SECTIONS.create.line} ${plain(EVENTS.title)} ${EVENTS.line} ${EVENTS.total.value} ${EVENTS.total.label}. `
+    + `${EVENTS.next.kicker}: ${plain(EVENTS.next.name)} ${EVENTS.next.line} `
     + `${EVENTS.stages.map((s) => `${s.caption}.`).join(' ')} `
     + EVENTS.rows.map((r) => `${r.title}, ${r.org}: ${r.value} ${r.unit}, ${r.people}. ${r.role}`).join(' '),
   css: () => `
@@ -14,7 +15,11 @@ export const events = {
 .bring .lead{margin-top:12px;font-size:16px;line-height:1.5}
 .total{padding-left:22px;border-left:1px solid var(--line);font-size:15px;line-height:1.4;color:var(--mute)}
 .total b{display:block;margin-bottom:6px;font:400 60px/1 'DM Serif';letter-spacing:-.03em;color:var(--accent)}
-.stages{display:grid;grid-template-columns:173px 1fr 161px;gap:16px;margin-top:36px}
+.next{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center;margin-top:34px;padding:12px;border-radius:20px;background:#fff;box-shadow:0 16px 40px -28px rgba(23,16,31,.4)}
+.next img{width:100%;border-radius:12px}
+.next h3{margin:7px 0 9px;font-size:44px;line-height:1}
+.next .lead{padding-right:24px;font-size:16px;line-height:1.5}
+.stages{display:grid;grid-template-columns:173px 1fr 161px;gap:16px;margin-top:40px}
 .stages figure,.photos figure{position:relative}
 .stages img{width:100%;height:216px;object-fit:cover;object-position:50% 20%;border-radius:12px}
 figcaption{margin-top:9px;font-size:13.5px;line-height:1.4;color:var(--mute)}
@@ -35,7 +40,12 @@ figcaption{margin-top:9px;font-size:13.5px;line-height:1.4;color:var(--mute)}
 .phone .bring .lead{font-size:17.5px}
 .phone .total{margin-top:22px;padding:0;border:0;font-size:17px}
 .phone .total b{display:inline;margin:0 9px 0 0;font-size:54px}
-.phone .stages{grid-template-columns:1fr 1fr;gap:22px 14px;margin-top:30px}
+.phone .next{grid-template-columns:1fr;gap:18px;margin-top:30px;padding:10px 10px 22px}
+.phone .next>div{padding:0 10px}
+.phone .next .kind{font-size:15.5px}
+.phone .next h3{font-size:46px}
+.phone .next .lead{padding:0;font-size:17.5px}
+.phone .stages{grid-template-columns:1fr 1fr;gap:22px 14px;margin-top:38px}
 .phone .stages figure:nth-child(2){grid-column:1/-1;order:-1}
 .phone .stages img{height:234px}
 .phone .stages figure:nth-child(3) img{background:#08080A;object-fit:contain}
@@ -58,10 +68,36 @@ figcaption{margin-top:9px;font-size:13.5px;line-height:1.4;color:var(--mute)}
   <div class="head"><h2>${esc(SECTIONS.create.word)}</h2><p class="lead">${esc(SECTIONS.create.line)}</p></div>
   <div class="bring"><div><h3>${rich(EVENTS.title)}</h3><p class="lead">${esc(EVENTS.line)}</p></div>
     <p class="total"><b>${esc(EVENTS.total.value)}</b>${esc(EVENTS.total.label)}</p></div>
+  <div class="next"><img src="${asset(EVENTS.next.poster)}" alt=""><div><p class="kind">${esc(EVENTS.next.kicker)}</p><h3>${rich(EVENTS.next.name)}</h3><p class="lead">${esc(EVENTS.next.line)}</p></div></div>
   <div class="stages">${EVENTS.stages.map((s, i) => `<figure>${i === 1 ? tape('left:50%;top:-16px;margin-left:-75px;transform:rotate(-4deg)') : ''}<img src="${asset(s.src)}" alt=""><figcaption>${esc(s.caption)}</figcaption></figure>`).join('')}</div>
   <ul class="table"><li class="cols">${EVENTS.columns.map((c) => `<span>${esc(c)}</span>`).join('')}</li>
     ${EVENTS.rows.map((r) => `<li><h4>${esc(r.title)}<small>${esc(r.org)}</small></h4><p class="scale"><b>${esc(r.value)}</b><strong>${esc(r.unit)}</strong><span>${esc(r.people)}</span></p><p class="role">${esc(r.role)}</p></li>`).join('\n    ')}</ul>
   <div class="photos">${EVENTS.photos.map((p) => `<figure><img src="${asset(p.src)}" alt=""><figcaption>${esc(p.caption)}</figcaption></figure>`).join('')}</div>
+</div>`,
+};
+
+export const film = {
+  id: 'film',
+  tone: 'night',
+  link: LINKS.film,
+  alt: `${FILM.kicker}. ${plain(FILM.title)} ${FILM.line} The title card reads: A story from the life of Matt Sim, Last Alive, over a figure working alone at a long table in front of a city sunset. ${FILM.cta}.`,
+  css: () => `
+.film{padding:0;overflow:hidden}
+.film>img{display:block;width:100%;height:432px;object-fit:cover;object-position:50% 74%}
+.film-t{display:grid;grid-template-columns:1fr 346px;gap:8px 40px;align-items:end;padding:30px 48px 44px}
+.film-t h2{margin-top:9px;font-size:62px;line-height:.96}
+.film-t .lead{margin-bottom:18px;font-size:16.5px;line-height:1.5}
+.phone .film{padding:0}
+.phone .film>img{height:auto;aspect-ratio:16/9}
+.phone .film-t{display:block;padding:24px 26px 34px}
+.phone .film-t h2{font-size:54px}
+.phone .film-t .lead{margin:14px 0 20px;font-size:18px}
+`,
+  html: () => `
+<div id="card" class="poster night film">
+  <img src="${asset(FILM.still)}" alt="">
+  <div class="film-t"><div><p class="kind">${esc(FILM.kicker)}</p><h2>${rich(FILM.title)}</h2></div>
+    <div><p class="lead">${esc(FILM.line)}</p><span class="pill">${esc(FILM.cta)} ${PLAY}</span></div></div>
 </div>`,
 };
 

@@ -13,11 +13,11 @@ const CURVE = [[1760, 258], [1560, 328], [1365, 388], [1207, 419], [1033, 436], 
 const LAYOUT = {
   wide: {
     height: 642, k: 0.611, drop: 88, size: [112, 140], gap: 125, first: 196,
-    cards: [11, 1, 5, 0, 4, 6, 'candles', 10, 9, 2],
+    cards: [1, 11, 5, 0, 4, 6, 'candles', 10, 9, 2],
   },
   phone: {
     height: 912, k: 0.415, drop: 512, size: [86, 107], gap: 96, first: 262,
-    cards: [1, 6, 0, 5, 'candles', 10, 4, 2],
+    cards: [1, 11, 0, 5, 6, 10, 4, 2],
   },
 };
 

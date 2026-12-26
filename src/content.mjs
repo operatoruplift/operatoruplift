@@ -1,4 +1,4 @@
-// Every claim on the profile lives here, sourced from rvaclassic.xyz (25 December 2026).
+// Every claim on the profile lives here, sourced from rvaclassic.xyz (26 December 2026).
 // *Stars* set a word in the italic.
 // Brand rule: keep prize pools, accounts and personal earnings separate, and link finished work.
 
@@ -20,6 +20,7 @@ export const LINKS = {
   pond: 'https://rvaclassic.xyz/#pond',
   candles: 'https://www.buycandles.xyz/',
   consensus: 'https://consensus.rvaclassic.xyz/',
+  film: 'https://x.com/RVAClassic/status/2135783075942670346',
   uplift: 'https://operatoruplift.com/',
   call: 'https://cal.com/rvaclassic/15min',
   email: `mailto:${EMAIL}`,
@@ -80,11 +81,11 @@ export const SECTIONS = {
 export const UPLIFT = {
   kicker: 'Now building',
   name: 'Operator Uplift.',
-  tagline: 'A stake in keeping your word.',
-  body: 'Pick one commitment and prove it every day with a photo. Practice for free, or stake money on it: keep your word and your stake comes back.',
+  tagline: ['Keep your word.', 'Prove your growth.'],
+  body: 'Pick one small goal, show what you did each day, and build a streak with friends. Free challenges need no wallet, deposit or fee.',
   badges: ['Built on Solana', 'Live in the Seeker dApp Store', 'Daily photo proof', 'AI proof review'],
   cta: 'operatoruplift.com',
-  screens: ['01-commit.jpg', '03-today.jpg', '04-journey.jpg'],
+  screens: ['01-goal.jpg', '02-today.jpg', '03-journey.jpg'],
 };
 
 export const CANDLES = {
@@ -92,6 +93,7 @@ export const CANDLES = {
   name: 'Candles.',
   tagline: 'Trade everything.',
   body: 'One app for stocks, perps, predictions, trading cards and more, on iOS and Android. 400k+ traders have joined.',
+  place: { value: 'Top 15', label: 'in the US App Store’s Finance chart' },
   cta: 'buycandles.xyz',
   note: '18+. Crypto trading involves risk.',
 };
@@ -100,7 +102,7 @@ export const RECEIPTS = [
   { title: 'Seeker dApp Store', sub: 'the Android app is live on Solana Mobile', value: 'Live' },
   { title: 'Hackathon win', sub: 'Superteam Thailand × DFlow, with Operator Uplift', value: 'Winner' },
   { title: 'Solana Foundation grant', sub: 'awarded through Superteam Malaysia', value: '$1K' },
-  { title: 'To start a commitment', sub: 'practice challenges need no deposit and no wallet signature', value: '$0' },
+  { title: 'To start', sub: 'free challenges need no wallet, deposit or fee', value: '$0' },
 ];
 
 export const BUILDS_INTRO = {
@@ -252,6 +254,7 @@ export const EVENTS = {
   title: 'I bring founders *together.*',
   line: 'From finding the venue to getting people in the room, then the film that carries the event further.',
   total: { value: '900+', label: 'events attended in one year' },
+  next: { poster: 'films/afterglow-danang.webp', kicker: 'Co-host · Sunday 10 January 2027', name: 'Afterglow *Da Nang.*', line: 'A rooftop night with Flap Vietnam for traders, builders and KOLs, at BlackOut, Radisson RED Danang.' },
   columns: ['Event', 'Scale', 'My role'],
   rows: [
     { title: 'Private GTM dinner', org: 'Photon', value: '600', unit: 'RSVPs', people: '120 accepted guests', role: 'Co-hosted with one week to plan, with food and venue sponsored.' },
@@ -273,17 +276,26 @@ export const EVENTS = {
   ],
 };
 
+// Matt's own film: twenty-five minutes, posted on X on 23 December 2026. Views read on 26 December.
+export const FILM = {
+  still: 'films/last-alive.webp',
+  kicker: 'Anime film, 25 minutes · 9,700+ views on X',
+  title: 'My life *as an anime.*',
+  line: 'Last Alive tells my whole story so far, from homeless in America to building a new life in Asia.',
+  cta: 'Watch the film',
+};
+
 export const MEDIA = {
   title: 'On camera, *and behind it.*',
-  // Read on 25 December 2026; LinkedIn in October.
+  // Read on 26 December 2026; LinkedIn in October.
   reach: [
-    { value: '9,798', label: 'X followers' },
+    { value: '9,796', label: 'X followers' },
     { value: '2,154', label: 'TikTok followers' },
     { value: '7K', label: 'LinkedIn followers' },
     { value: '38.7K', label: 'views on my pinned X post' },
   ],
   clips: [
-    { still: 'films/interview-highlights.webp', title: 'Interview highlights', views: '34.9K views' },
+    { still: 'films/interview-highlights.webp', title: 'Interview highlights', views: '35K views' },
     { still: 'films/consensus-hk-recap.webp', title: 'Hong Kong Consensus recap', views: '29.3K views', wide: true },
     { still: 'films/tiktok-nightshot.webp', title: 'Nightshot', views: '66K+ views' },
     { still: 'films/tiktok-night-out.webp', title: 'Night out', views: '62K+ views' },
@@ -303,9 +315,9 @@ export const MEDIA = {
     { title: 'Speaking', items: ['SpaceX & GrokBot meetup (main stage)', 'AI Tinkerers (main stage)', 'Team1 Builders Demo Day', 'Google', 'The Residency', 'Road to Colosseum', 'DAVAS', 'Web3 Builders Summit', 'Unchained Summit', 'Network School', 'MuShanghai'] },
     { title: 'Podcasts', items: ['Outpost Lookout: “Keep Your Word, Bet on Yourself”', 'Secret Experts Podcast: “The Future of AI Agents”'] },
     { title: 'Client films', items: ['Launch video and product demo for Helm Trading', 'swap.io', 'Solana Spaces at Breakpoint'] },
-    { title: 'Event films', items: ['Binance Blockchain Week Bangkok recap', 'OKX Vietnam unboxing', 'Photon private dinner', 'Founders mixer'] },
+    { title: 'Event films', items: ['Binance Blockchain Week Bangkok recap', 'OKX Vietnam unboxing', 'Binance unboxing', 'Photon private dinner', 'Founders mixer'] },
     { title: 'Portfolios', items: ['Photography and apparel shoots', 'Graphic design', 'Gaming montages'] },
-    { title: 'Highlights', items: ['Binance Blockchain Week Bangkok, November 2026', 'WISE HCMC+ 2026, sponsored booth', 'Cookies Global, two Breakpoints'] },
+    { title: 'Highlights', items: ['Binance Blockchain Week Bangkok, November 2026', 'WISE HCMC+ 2026, sponsored booth', 'Cookies Global, two Breakpoints', 'Make APAC Great Again member spotlight'] },
   ],
 };
 
@@ -331,7 +343,7 @@ export const CTA = {
   offers: [
     { name: 'Custom product, GTM and launch video partner', price: '$2,500+', note: 'Scope, milestones and delivery agreed before kickoff.' },
     { name: 'Starter Launch Drop: website + launch video', price: '$100', note: 'One time, then $50/month for hosting and maintenance.' },
-    { name: 'Brand sponsorship: Consensus Hong Kong', price: '$300+', note: 'Filmed on the ground, 1 to 3 Feb 2027. Spotlight $300, Feature $600.' },
+    { name: 'Brand sponsorship: Consensus Hong Kong', price: '$300+', note: 'Filmed on the ground, 2 and 3 Feb 2027. Spotlight $300, Feature $600.' },
   ],
   button: 'Book a 15-min call',
 };
